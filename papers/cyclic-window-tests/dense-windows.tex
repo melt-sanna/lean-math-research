@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dense progression windows in roots of cyclic sumsets},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\title{Dense progression windows in roots\\ of cyclic sumsets}
+\date{}\author{\ProjectCredit}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle\vspace{-3em}
+\begin{abstract}
+For every fixed integer $1\le w\le\sqrt n$, one can forbid at most
+$\ceil{\sqrt n}$ sums in $\Z/n\Z$ so that every admissible root has
+$O(n^{3/4}w^{-1/2}\log^2 n)$ three-quarter-full windows of length $4w$
+in each coprime direction. Disjoint blocks transfer small tests for
+cyclic sumsets to all translated grids at once. Counting then produces
+targets with $O(n^{7/12})$ missing residues for which every exact root,
+if one exists, is large and has few dense windows in every direction.
+\end{abstract}
+
+\section{Statements}
+Write $G=\Z/n\Z$, $2A=A+A$, and $L=\ceil{\log(16n^2)}$. A window has
+start $x$, unit step $d\in G^\times$, and entries $x+id$ for $0\le i<4w$.
+Let $D(A,d,w)$ be the set of starts for which at most $w$ entries are
+missing from $A$. Windows with different starts may overlap.
+\begin{theorem}\label{th:windows}
+If $n\ge64$ and $1\le w\le\sqrt n$, there is $F\subseteq G$ of size at
+most $\ceil{\sqrt n}$ such that, whenever $2A\cap F=\varnothing$,
+\[
+ |D(A,d,w)|<884736\,n^{3/4}w^{-1/2}L^2
+ \qquad(d\in G^\times).
+\]
+The choice of $F$ may depend on $w$. For $n\ge1024$ and
+$w=\ceil{n^{2/5}}$ the bound is at most $884736\,n^{11/20}L^2$.
+\end{theorem}
+
+\begin{theorem}\label{th:target}
+Suppose $n\ge64^{24}$, and put $t=\fl{n^{1/24}}$. There is
+$T\subseteq G$ with $|T|\le8t^{14}$ such that every $A$ satisfying
+$2A=G\setminus T$ obeys
+\[
+ |A|\ge t^{14},\qquad
+ |D(A,d,t^4)|<32768\,t^{13}L^2\qquad(d\in G^\times).
+\]
+\end{theorem}
+Alon's Conjecture 4.3 asks for a nonrepresentable prime-modulus target
+with only $\sqrt n$ times a power of $\log n$ missing residues
+\cite{alon}. Theorem~\ref{th:target} leaves open the existence of a
+large root whose elements are dispersed along each progression direction.
+
+\section{Transferring tests to intervals}
+Suppose $8w\le n$. Set $J=\fl{n/(8w)}$, $N=2J$. For fixed $x,d$,
+use root rows starting at $x+4wcd$ for $0\le c<J$. If rows $a,b$ are
+both dense, $2A$ contains every point
+\[
+ 2x+(4w(a+b)+2w+j)d,\qquad 0\le j<w .
+\]
+Indeed, $2w+j$ has at least $2w+1$ ordered decompositions using
+indices in $[0,4w)$. The missing indices in the two rows rule out at
+most $2w$ decompositions. Addition of the two indices $a,b$ does not
+wrap in $\Z/N\Z$. The $w$ sites assigned to each coarse residue
+are disjoint across residues, since $4wN\le n$ and $d$ is a unit.
+
+\begin{lemma}\label{lem:grid}
+For every positive integer $U$ there exists $F$ of size at most
+$2\ceil{n/(wU^2)}$ for which every admissible $A$ has fewer than
+$2048U^3L^2$ dense rows among the first $J$ indices of every grid.
+\end{lemma}
+\begin{proof}
+Put $s=2048U^3L^2$, $k=32U^2L$, and $b=(4n)^2$. If $s>N$, the
+claim is immediate. Otherwise we use the following tests on
+$\Z/N\Z$ from the Fourier sampling approach of Alon and Pham
+\cite[\S\S2--3]{ap}, in the finite version proved in the companion
+Lean files. For each $s$-element set $B$ and each $1\le j\le s$,
+some test $C$ satisfies
+\[
+ \{g:r_B(g)\ge j\}\subseteq C\subseteq 2B,
+ \qquad r_B(g)=|\{a\in B:g-a\in B\}|.
+\]
+The entire family at $j$ has size at most $(4N)^{h_j}$ where
+$h_j=\ceil{(32s/j)^2L}$. A second family consists of all $X+Y$
+with $|X|=|Y|=k$, and has size at most $(4N)^{2k}$.
+
+Lift each test $C$ to its $w|C|$ ambient sites in each grid. For each
+of the two types of tests, choose a list of $\ceil{n/(wU^2)}$
+uniform independent residues. A fixed lifted test is missed with
+probability at most $\exp(-|C|/U^2)$. A family with description
+length $h$ has at most $b^h$ tests. In that family the probability
+of missing a test with $|C|/U^2>(h+2)L$ is at most $b^{-2}$.
+There are at most $n^2(s+1)<b^2$ grid and level choices for either
+type. Select successful lists and take their union as $F$.
+
+If $s$ dense row indices formed a set $B$, all the lifted tests
+inside $2B$ would miss $F$. Thus for every pair of $k$-subsets
+$X,Y\subseteq B$, $|X+Y|\le V=(2k+2)LU^2$. The level tests give
+$|\{g:r_B(g)\ge j\}|\le H/j^2$ with $H=1027s^2L^2U^2$.
+
+Let $R=(s/k)^2=(64UL)^2$. For two independent uniform
+$k$-subsets of $B$, the probability of seeing a given $g$ is at least
+$r_B(g)/(r_B(g)+R)$. For the matching of pairs $(a,g-a)$, distinct
+edges are negatively correlated under fixed-size sampling on each side.
+The second-moment bound gives the claimed probability. Summing gives
+$\sum_g r_B(g)/(r_B(g)+R)\le V$. For each $r\ge0$,
+$\min(r,R)\le 2Rr/(r+R)$. Summing the upper-level bounds over
+$j>R$ gives $\sum_g(r_B(g)-R)_+\le H/R$. Therefore
+\[
+ s^2=\sum_g r_B(g)\le 2RV+H/R
+ \le (3/16+1/2)s^2,
+\]
+a contradiction.
+\end{proof}
+
+\section{Averaging and counting}
+For fixed $d$, sum the row counts over all $x\in G$. Each member
+of $D(A,d,w)$ occurs exactly $J$ times. Since $n\le16wJ$,
+Lemma~\ref{lem:grid} gives $|D(A,d,w)|<32768wU^3L^2$.
+In Theorem~\ref{th:windows}, use $r=\sqrt{\sqrt n/w}$ and
+$U=\ceil{2r}$. Then $2r\le U\le3r$ and $8w\le n$.
+The hole count is at most $2\ceil{\sqrt n/4}\le\ceil{\sqrt n}$.
+Substitution gives Theorem~\ref{th:windows}.
+
+For Theorem~\ref{th:target}, $t^{24}\le n\le2t^{24}$ since
+$(65/64)^{24}<2$. Set $w=t^4$, $U=t^3$. At most $4t^{14}$ points
+already suffice for the window bound in the statement. Delete another
+$4t^{14}$ points from outside this first set $F$. There are at least
+$(t^7)^{4t^{14}}$ choices, since one may arrange $4t^{14}$ disjoint groups
+of $t^7$ available points and choose one per group. There are at most
+$(n+1)^{t^{14}}$ roots of size less than $t^{14}$, by encoding a
+sorted list with padding. Because $n+1<t^{28}$, some target admits
+none of those roots. Its exact roots still avoid $F$.
+
+\paragraph{Verification.} The bundled Lean 4 sources prove
+Theorems~\ref{th:windows} and~\ref{th:target} with the constants and
+quantifiers above. The main declarations are
+\texttt{AlonCyclicRows.square\_root\_windows} and
+\texttt{AlonResidual.every\_large\_modulus}.
+
+\begin{thebibliography}{2}\small
+\bibitem{alon} N. Alon, \emph{Large sets in finite fields are sumsets},
+J. Number Theory \textbf{126} (2007), 110--118.
+\href{https://web.math.princeton.edu/~nalon/PDFS/sumset.pdf}{Author's manuscript}.
+\bibitem{ap} N. Alon and H. T. Pham, \emph{Random Cayley graphs and random sumsets},
+2025. \href{https://arxiv.org/abs/2509.02561}{arXiv:2509.02561}.
+\end{thebibliography}
+\end{document}

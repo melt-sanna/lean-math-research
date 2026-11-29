@@ -1,0 +1,124 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\T}{T_M}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\title{The sharp multiplicative Merino--Welsh threshold\\ over each fixed finite field}
+\author{\ProjectCredit}\date{}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}
+The least nonnegative parameter for the multiplicative Merino--Welsh inequality over binary matroids is the largest real root of \(x^3-9x+9\). The same equality holds over every fixed finite field. We construct, at every even ground-set size, a single representable matroid whose normalized Tutte evaluations attain the universal exponential rate up to a polynomial factor throughout the interval from \(2\) to the threshold. The proof combines a random vector configuration with parallel doubling. The accompanying Lean development obtains the least-parameter statement using the rank-generating definition of the Tutte polynomial.
+\end{abstract}
+
+\section{The threshold}
+For a finite matroid \(M\) with ground set \(E\) and rank function \(r\), write
+\[
+ T_M(x,y)=\sum_{S\subseteq E}(x-1)^{r(E)-r(S)}(y-1)^{|S|-r(S)},\qquad
+ \rho_M(x)=\frac{T_M(x,0)T_M(0,x)}{b(M)^2},
+\]
+where \(b(M)=T_M(1,1)\) counts bases. Call \(M\) admissible if it has neither loops nor coloops. Beke, Cs\'aji, Csikv\'ari and Pituk~\cite{beke} ask for the least \(x\) with \(\rho_M(x)\ge1\) in specified classes, including binary matroids. Let \(c\) be the largest real root of \(s^3-9s+9\), and put \(a(x)=x^3/[9(x-1)]\) for \(x>1\).
+
+\begin{theorem}\label{th:main}
+For each finite field \(F\), the least nonnegative \(x\) for which every admissible \(F\)-representable matroid satisfies \(\rho_M(x)\ge1\) is \(c\). In particular
+\[
+ 2.2266815969<c<2.2266815970 .
+\]
+For every \(n\ge1\) there is an admissible \(F\)-representable \(P_n\) on \(2n\) elements with
+\[
+ a(x)^n\le\rho_{P_n}(x)\le(n+1)^4a(x)^n \qquad(2\le x\le c).
+\]
+The same \(P_n\) works for every \(x\) in this interval.
+\end{theorem}
+
+Beke et al.~\cite{beke} obtained the obstruction for unrestricted matroids by doubling uniform matroids. An August 2026 ProbXiv answer~\cite{probxiv} already used random binary columns and doubling to disprove the inequality at \(x=2\). Liu~\cite{liu} obtained the universal endpoint and a bound on the exponential rate. Chen and Xie~\cite{chen} gave another proof of the endpoint. Our contribution is the fixed-field sharpness and the simultaneous estimate above. The binary obstruction at \(2\), the doubling operation, and the value of the unrestricted constant all precede this work.
+
+\newpage
+\section{Representable matroids with many bases}
+Fix a field \(F\) of order \(q\). For \(n\ge1\) choose \(r\) maximizing \(2^r\binom nr\) among \(0\le r\le n\). Then \(r>0\) and
+\begin{equation}\label{eq:mode}
+2^r\binom nr\ge\frac{3^n}{n+1}
+\end{equation}
+by the binomial theorem.
+
+\begin{lemma}\label{lem:bases}
+There is a loopless rank-\(r\) configuration \(N\) of \(n\) columns in \(F^r\) with at least \(\binom nr/(r+1)\) bases. Doubling each column produces an admissible matroid \(P\) satisfying \(b(P)\ge3^n/(n+1)^2\).
+\end{lemma}
+\begin{proof}
+Choose the columns independently and uniformly in \(F^r\). For a prescribed set of \(r\) columns the probability of independence is
+\[
+ \prod_{j=1}^{r}(1-q^{-j})\ \ge\ \prod_{j=1}^{r}\frac{j}{j+1}=\frac{1}{r+1},
+\]
+since \(q^j\ge 2^j\ge j+1\). Summing the indicators gives a realization with at least the asserted number of independent \(r\)-subsets. This positive lower bound gives full rank. Replace every zero column by any nonzero vector. Each previously independent \(r\)-subset survives.
+
+Every basis of the doubled matroid consists of a basis of \(N\) with one label chosen for each of its \(r\) columns. Thus \(b(P)=2^r b(N)\), and~\eqref{eq:mode} gives the bound. Every element has a nonzero column and a parallel mate, so \(P\) is admissible.
+\end{proof}
+
+\section{Tutte evaluations under doubling}
+\begin{lemma}\label{lem:axes}
+For a matroid \(M\) on \(m\) elements of rank \(d\) and \(t>0\),
+\[
+0\le T_M(t+1,0)\le t^d(1+t^{-1})^m .
+\]
+If \(P\) is the parallel doubling of \(N\), with \(N\) of rank \(r\) on \(n\) elements, then
+\[
+T_P(x,0)T_P(0,x)\le \left(\frac{x^3}{x-1}\right)^n \quad(x>1).
+\]
+\end{lemma}
+\begin{proof}
+Write \(u=1+t^{-1}\). Induct on \(m\), beginning with the empty matroid. A loop gives an axis value of zero. A coloop contributes the factor \(t+1=tu\), while its deletion reduces both \(d\) and \(m\) by one. At an ordinary element, deletion and contraction yield bounds \(t^du^{m-1}\) and \(t^{d-1}u^{m-1}\), whose sum is \(t^du^m\). These recurrences also give nonnegativity.
+
+For fixed support \(A\) of a subset of doubled columns, the rank is \(r_N(A)\). Each index in \(A\) contributes two single-label selections of weight \(1\) and one double-label selection of weight \(y-1\), after extracting the common factor \((y-1)^{|A|-r_N(A)}\). Thus the support term of \(T_N(x,y)\) is multiplied by \((1+y)^{|A|}\) in \(T_P(x,y)\). In particular \(T_P(x,0)=T_N(x,0)\). Duality gives \(T_P(0,x)=T_{P^*}(x,0)\). Apply the first bound to \(N\) and \(P^*\) with \(t=x-1\). Their sizes are \(n,2n\) and their ranks are \(r,2n-r\). The product bound is \(t^{2n}u^{3n}\).
+\end{proof}
+
+\newpage
+\section{Sharpness and the common exponential rate}
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For each \(n\) choose \(P_n\) as in Lemma~\ref{lem:bases}. The base count and Lemma~\ref{lem:axes} give
+\[
+ \rho_{P_n}(x)\le(n+1)^4a(x)^n \qquad(x>1).
+\]
+The polynomial \(x^3-9x+9\) is negative at \(2\) and strictly increasing on \([2,\infty)\). Thus \(0<a(x)<1\) for \(2\le x<c\), so \(\rho_{P_n}(x)\to0\). For \(0\le x<2\), two parallel nonzero columns of rank one give \(T(x,y)=x+y\) and \(\rho(x)=x^2/4<1\). At \(x=c\), Liu's endpoint theorem~\cite{liu} applies to every admissible matroid. The nonnegative coefficients of \(T_M\) give the inequality also for larger \(x\). Exact rational substitution gives the displayed isolating interval.
+
+For the quantitative lower bound, Liu's Theorem 1.2 gives
+\[
+ \rho_M(x)\ge \bigl(\sqrt{a(x)}\bigr)^{|E(M)|-2k(M)}
+   \quad (2\le x\le c),
+\]
+where \(k(M)\) counts connected components. Here \(0<\sqrt{a(x)}\le1\), so for \(M=P_n\) the right-hand side is at least \(a(x)^n\). This proves the two-sided estimate. In particular \(\rho_{P_n}(x)^{1/(2n)}\to\sqrt{a(x)}\) at every \(x\in[2,c]\).
+\end{proof}
+
+\paragraph{Relation to weak maps.}
+For \(n=3m,\ r=2m\), every basis of the representable double is also a basis of the doubled uniform matroid of the same rank. Lucas's weak-map comparisons~\cite{lucas} therefore bound both representable axis values by their uniform counterparts. Lemma~\ref{lem:bases} loses at most a polynomial factor in the base count. This gives a second short deduction of fixed-field sharpness from the uniform estimates in~\cite{beke}.
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 project constructs the linear matroid and its doubled representation as mathlib matroids. Its theorem \texttt{FieldThreshold.exact\_threshold} proves existence, a rational isolating interval, and the least-parameter statement in one declaration. \texttt{matching\_envelope} gives both quantitative bounds. We import Liu's public formalization at a pinned commit~\cite{code} and use its rank-generating Tutte polynomial throughout. The source package includes the dependency manifest and the axiom audit.
+
+\begin{thebibliography}{9}\small
+\bibitem{beke} C. Beke, G. K. Cs\'aji, P. Csikv\'ari and S. Pituk.
+The Merino--Welsh conjecture is false for matroids.
+\emph{Advances in Mathematics} 446 (2024), 109674.
+\href{https://doi.org/10.1016/j.aim.2024.109674}{doi:10.1016/j.aim.2024.109674}. See the question following Problems 4.1--4.3 in the journal version.
+\bibitem{probxiv} ProbXiv. Binary matroids and the Merino--Welsh conjecture.
+\href{https://probxiv.com/problems/the-merino-welsh-conjecture-is-false-for-matroids-2}{Public model-generated answer, 17 August 2026}.
+\bibitem{liu} M. Liu. The sharp threshold for the multiplicative Merino--Welsh inequality on matroids. \href{https://doi.org/10.5281/zenodo.22911905}{Zenodo manuscript}, 2026.
+\bibitem{chen} J. Chen and J. Xie. A direct inductive proof of the sharp Merino--Welsh threshold for matroids. \href{https://arxiv.org/abs/2610.06589}{arXiv:2610.06589}, 2026.
+\bibitem{code} M. Liu. \href{https://github.com/michaeliu4/tutte-threshold/tree/636352f0fef47b19d7d5de364858ccee2317fd66}{Lean companion to the sharp threshold theorem}, commit \texttt{636352f0fef4}, 2026.
+\bibitem{lucas} C. Cho and J. Oxley. \href{https://www.math.lsu.edu/~oxley/freedom_rev.pdf}{Weak maps and the Tutte polynomial}. Theorem 1(iv)--(v), quoting D. Lucas.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz,hyperref}
+\hypersetup{hidelinks,pdftitle={Strict log-concavity for linear hypercombs of every length}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\begin{center}{\LARGE Strict log-concavity for linear hypercombs\\[2pt] of every length}\end{center}
+{\centering\ProjectCredit\par}\medskip
+\begin{abstract}
+We settle Question 1.10(4) of Galvin and Sharpe. For every uniform linear
+hypercomb, the numbers of strong independent sets of each size are strictly
+log-concave throughout the interior of their support. A stronger result allows
+the spine edge size to vary at every position. We show that the zeros of the
+weighted polynomial lie in the open sector of half-angle $\pi/3$ about the
+negative real axis whenever every private spine weight is positive and the
+common private tooth weight is at least two. The proof uses a second-order
+recurrence and a quadratic identity for consecutive terms. The root bound,
+coefficient inequalities and uniform combinatorial count have been verified
+in Lean.
+\end{abstract}
+\section{Strong independent sets on a comb}
+Take joints $v_0,\ldots,v_n$. Spine edge $i$ contains $v_{i-1},v_i$ and
+$a_i$ private vertices. Attach to each $v_j$ a tooth containing that joint
+and $b$ new vertices. All private vertices are distinct. A \emph{strong
+independent set} meets each edge in at most one vertex. For a uniform
+hypercomb $C_{n,\ell}$ of edge size $\ell$, one has $a_i=\ell-2$ and
+$b=\ell-1$. At $n=0$ there is a single tooth.
+\begin{center}
+\begin{tikzpicture}[x=1.8cm,y=0.76cm]
+\foreach \j in {0,1,2}{
+  \draw[blue!65!black,thick,rounded corners=4pt] (\j-0.09,0.28) rectangle (\j+1.09,-0.19);
+  \fill[blue!65!black] (\j+0.5,0.04) circle(1.6pt);}
+\foreach \j in {0,1,2,3}{
+  \draw[orange!70!black,thick,rounded corners=4pt] (\j-0.14,0.15) rectangle (\j+0.14,-1.15);
+  \fill (\j,0.04) circle(2pt);
+  \fill[orange!70!black] (\j,-0.47) circle(1.6pt);
+  \fill[orange!70!black] (\j,-0.96) circle(1.6pt);}
+\end{tikzpicture}\\[-1pt]
+{\small The $3$-uniform hypercomb with three spine edges. Each outline is one hyperedge.}
+\end{center}
+Galvin and Sharpe established monotonicity outside a possible interval of
+length $O_\ell(\sqrt n)$ and asked whether this interval can be eliminated
+\cite[Corollary 1.8 and Question 1.10(4)]{GS}. An earlier draft contained
+a proof of all-length log-concavity that they subsequently withdrew
+\cite[Note 1.9]{GS}. A later preprint proves eventual strict log-concavity
+at any fixed pair of positive weights \cite{eventual}.
+\begin{theorem}\label{main}
+For every $n\ge0$ and $\ell\ge3$, let $c_k$ count strong independent
+$k$-sets of $C_{n,\ell}$. Whenever $k\ge1$ and $c_k>0$,
+\[
+                          c_k^2>c_{k-1}c_{k+1}.
+\]
+Consequently the sequence is unimodal for every spine length. The same
+strict inequalities hold for integral $a_1,\ldots,a_n\ge1$, $b\ge2$.
+\end{theorem}
+For $\ell=2$ the comb is the ordinary centipede, whose real-rootedness was
+already known; see \cite[p.~99]{GS}. Our proof addresses the uniformities
+in their question and the indicated variable spine sizes.
+\newpage
+\section{A weighted recurrence and a sector bound}
+Let $P_n(x)=\sum_k c_k x^k$. Allow the numbers $a_i$ and $b$ to be real
+weights. Split the generating polynomial into $S_n,T_n$ according as the
+last joint is absent or present. Put $v=1+bx$. Then
+\begin{equation}
+ (S_0,T_0)=(v,x),\qquad
+ (S_j,T_j)=\big(v((1+a_jx)S_{j-1}+T_{j-1}),\,xS_{j-1}\big).
+ \label{transfer}
+\end{equation}
+If the new joint is present, the previous joint and all private vertices
+of the new edge and tooth are excluded. If it is absent, the tooth
+contributes $v$. The new spine edge contributes $1+a_jx$ when its previous
+joint is also absent, and contributes $1$ otherwise. Thus $P_n=S_n+T_n$.
+For constant $a$, this gives the recurrence in \cite[Theorem 1.7]{GS}.
+\begin{theorem}\label{sector}
+Suppose $a_1,\ldots,a_n>0$ and $b\ge2$. Every zero $z$ of $P_n$
+satisfies $\re z<0$ and $(\im z)^2<3(\re z)^2$.
+\end{theorem}
+The $a_j$ have no required order or common upper bound. For a real zero
+the conclusion follows from \eqref{transfer}, which gives $P_n(x)>0$
+for $x\ge0$. Work henceforth with a nonreal zero. Necessarily $n\ge1$.
+Choose $s$ so that $s^2=b+1/z$ and put $h=1/s$. Both $s$ and
+$v=1+bz=zs^2$ are nonzero. Define
+\[
+ F_{-1}=h,\quad F_0=1,\qquad
+ F_j=(1+a_jz)s F_{j-1}+F_{j-2}\quad(1\le j\le n).
+\]
+Equation \eqref{transfer} gives
+\[
+ (S_j(z),T_j(z))=v(zs)^j(F_j,hF_{j-1}),\qquad F_n+hF_{n-1}=0 .
+\]
+\begin{lemma}\label{energy}
+There exist $a>0$, $r\ge0$ and a real $t$ with $\abs t\le2$ such that
+\begin{equation}
+                  (1+az)s+r/s+it=0.                  \label{quot}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $M=\sum_{j=0}^{n-1}\abs{F_j}^2>0$ and
+$A=\sum_{j=1}^n a_j\abs{F_{j-1}}^2>0$. Multiply the $j$th
+recurrence by $\overline F_{j-1}$ and sum. Each internal adjacent pair
+contributes a term of the form $u\bar v-v\bar u$, which is purely
+imaginary and has modulus at most $\abs u^2+\abs v^2$. The two boundary
+terms use $F_{-1}=h$ and $F_n=-hF_{n-1}$. Consequently
+\[
+ sM+zs A+h(1+\abs{F_{n-1}}^2)+iT=0,\qquad
+ \abs T\le2M-\abs{F_0}^2-\abs{F_{n-1}}^2.
+\]
+Divide by $M$. The desired parameters are $a=A/M$,
+$r=(1+\abs{F_{n-1}}^2)/M$, and $t=T/M$.
+\end{proof}
+Thus varying the spine weights only changes the positive weighted average
+$a$ in one scalar equation.
+\newpage
+\section{Proof of the root bound}
+Write $s=H+iK$, $J=\abs s^2$, $w=s^2-b=1/z$, $N=\abs w^2$,
+and $d=b-J$. Since $w$ is nonreal, $H K\ne0$. The real and imaginary
+parts of \eqref{quot}, after multiplication by $NJ$ and division of
+the real part by $H$, are
+\begin{align}
+ (J+r)N&=aJd,                                           \label{real}\\
+ K\big((J-r)N-aJ(J+b)\big)+tNJ&=0.                     \label{imag}
+\end{align}
+In particular $d>0$. Multiplying \eqref{imag} by $d$ and eliminating
+$a$ with \eqref{real} yields
+\[
+             tJd=2K(J^2+br),\qquad \abs K J\le d .
+\]
+Also $\re w=-(d+2K^2)<0$. It remains to bound $\im w=2HK$.
+If $J\ge4/3$, then $H^2\le J$ and
+\[
+       (2HK)^2\le4JK^2\le 3J^2 K^2\le3d^2<3(d+2K^2)^2 .
+\]
+If $J<4/3$, then $J\le2b/3$. Write $p=H^2-K^2$. Since
+$p^2+(2HK)^2=J^2$,
+\[
+ 3(\re w)^2-(\im w)^2 =
+       4(p-3b/4)^2+3b^2/4-J^2>0.
+\]
+Taking the reciprocal changes the sign of the imaginary part and scales
+both coordinates by the same positive real factor. This proves
+Theorem~\ref{sector}.
+
+\section{From zeros to coefficients}
+A negative real zero gives a factor $x+u$ with $u>0$. A conjugate
+pair gives $x^2+Bx+A$, where $A=\abs z^2>0$ and $B=-2\re z>0$.
+The strict sector inequality is precisely $B^2>A$. Hence each factor
+has positive coefficients and is strictly log-concave on its support.
+The sector-to-log-concavity implication is the order-two case of the
+classical sector criterion of Schoenberg \cite{Schoenberg}.
+
+For clarity, strictness survives multiplication here. Extend each
+coefficient sequence $p_i$ by zero. For contiguous positive support,
+log-concavity is equivalent to nonnegativity of all order-two minors of
+$(p_{j-i})_{i,j\in\mathbb Z}$, by comparing consecutive positive
+coefficient ratios. Products of such polynomials preserve these minors
+by the two-row Cauchy--Binet formula (each sum is finite).
+Set $\Delta_p(k)=p_k^2-p_{k-1}p_{k+1}$. For
+$q=(A+Bx+Cx^2)p$, expansion of this minor gives
+\[
+ \Delta_q(k)\ge A^2\Delta_p(k)+(B^2-AC)\Delta_p(k-1)+C^2\Delta_p(k-2).
+\]
+The omitted terms are nonnegative multiples of order-two minors of $p$.
+If $p$ is strictly log-concave, then $\Delta_p$ is positive from
+index zero through $\deg p$, including both endpoints. With $A>0$,
+$B^2>AC$, these intervals cover every index through $\deg q$ when
+$C>0$, and through $\deg p+1$ when $C=0$. Induction from a nonzero
+constant proves Theorem~\ref{main} and its weighted version.
+\newpage
+\section{Scope and verification}
+The finite-length result and the eventual result in \cite{eventual} have
+different parameter ranges. That preprint treats every fixed pair of
+positive real weights at sufficiently large length. Here the tooth
+weight is at least two, the spine weights can vary from edge to edge, and
+the conclusion holds starting at length zero. In particular the length
+threshold for every original uniformity $\ell\ge3$ is zero. Theorem
+\ref{main} resolves part (4) of Question 1.10. Parts (1)--(3) concern
+larger classes of hypertrees and weak independent sets.
+
+For the comb drawn on the first page, direct enumeration gives
+\[
+ P_3(x)=1+15x+84x^2+228x^3+324x^4+244x^5+96x^6+16x^7 .
+\]
+Independent verification used the graph obtained by making the vertices
+of every hyperedge a clique. For a vertex $v$ the independence polynomial
+of this graph satisfies $I_G=I_{G-v}+xI_{G-N[v]}$. This procedure
+agreed coefficient by coefficient with \eqref{transfer} on 242 combs,
+using lengths zero through four, spine private counts in $\{1,2,3\}$
+and common tooth private count in $\{2,3\}$.
+
+\paragraph{Formal statements.}
+The Lean development pins Lean and mathlib to version 4.19.0. In the
+uniform case its configuration types record which labelled private
+vertex, if any, is chosen in each allowed edge, and whether the boundary
+joint is occupied. The coefficient theorem identifies their finite
+cardinalities with the row coefficients. The zero argument, the real
+factorization and the strict coefficient inequality are separately checked.
+The inhomogeneous theorem is stated directly for recurrence \eqref{transfer}.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+Lean declaration (namespace \texttt{Hypercomb}) & Statement\\\midrule
+\texttt{count\_coeff} & Counting model and polynomial coefficients\\
+\texttt{question\_1\_10\_4} & Strict inequalities and a mode for $n\ge0$, $\ell\ge3$\\
+\texttt{variable\_roots} & Open sector for varying spine weights\\
+\texttt{variable\_strict} & Strict coefficient inequalities for those weights\\
+\bottomrule\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}\small
+\bibitem{GS} D. Galvin and C. Sharpe, Independent set sequence of some
+linear hypertrees, \emph{Australas. J. Combin.} \textbf{94} (2026),
+93--121. \href{https://ajc.maths.uq.edu.au/pdf/94/ajc_v94_p093.pdf}{Journal article}.
+\bibitem{eventual} \emph{Eventual Strict Log-Concavity of Weighted Linear
+Hypercombs}, aiXiv research preprint, v1.0, September 2026.
+\href{https://aixiv.science/abs/aixiv.260910.000002}{Record and manuscript}.
+\bibitem{Schoenberg} I. J. Schoenberg, On the zeros of the generating
+functions of multiply positive sequences and functions, \emph{Ann. of
+Math.} (2) \textbf{62} (1955), 447--471.
+\href{https://www.jstor.org/stable/1970073}{Original article}.
+\end{thebibliography}
+\smallskip\noindent{\small The manuscript and accompanying Lean development were prepared with AI assistance.}
+\end{document}

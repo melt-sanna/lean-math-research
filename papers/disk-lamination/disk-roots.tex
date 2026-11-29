@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref,tikz}
+\hypersetup{hidelinks,pdftitle={Negative real zeros for disk cluster polynomials with one lamination}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\coef}[2]{[q^{#1}]#2}
+\setlength{\parindent}{1.25em}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\begin{center}
+{\LARGE Negative real zeros for disk cluster polynomials\\[2pt]
+with one lamination}\\[9pt]
+\end{center}
+{\centering\ProjectCredit\par}\medskip
+\begin{abstract}
+For a triangulated unpunctured marked disk with one unit-weight lamination
+curve, we prove that every specialized arc polynomial has only strictly
+negative real zeros. This implies the disk version of the log-concavity
+conjecture of Kang, Lee and Lim. The proof reduces the laminated Ptolemy
+relations to two operations on the values at the ends of a diagonal.
+We also give a coefficientwise proof using minors of order two and
+recompute two examples from the originating paper. Both the root theorem
+and the coefficient inequalities have been checked in Lean.
+\end{abstract}
+
+\section{The disk specialization}
+Let $T$ triangulate a convex polygon with marked vertices. Let $L$ be one
+simple lamination curve of weight one with endpoints in boundary sides,
+and let $\gamma$ be a diagonal. Set each initial mutable variable to~$1$
+and the frozen variable for $L$ to~$q$. Write $P_\gamma(q)$ for the
+resulting cluster variable. In the terminology of Kang, Lee and Lim it is
+the $c$-polynomial of $\gamma$ \cite[Definition~20]{kll}.
+A curve can be straightened to a chord in the disk. It separates the
+vertices into two cyclic intervals.
+
+\begin{theorem}\label{main}
+For every choice of $T,L,\gamma$ above, $P_\gamma$ has nonnegative
+integer coefficients, a positive constant term, and only strictly
+negative real zeros. A positive constant polynomial is included.
+In particular its coefficients $a_i$ satisfy
+$a_i^2\ge a_{i-1}a_{i+1}$ for $1\le i<\deg P_\gamma$.
+\end{theorem}
+
+Theorem~\ref{main} proves Conjecture~1 in the November 19, 2026 revision
+of \cite{kll}, which specifies the unpunctured disk. Earlier formulations
+allowed other surfaces. For an annulus, Tang obtained $1+q^2$ and an
+infinite family of full-support failures \cite{tang}. Til\`epe also
+studied annular obstructions \cite{tilepe}. The interval property of
+the cut made by $L$ is essential in the proof below.
+
+Write $P_{ij}$ for the polynomial on a chord. Let $e_{ij}$ be $1$ when
+$i,j$ are on opposite sides of $L$ and $0$ otherwise. This counts
+intersections also for a boundary side. In the normalized model of
+Fomin and Thurston, the tropical length is $q^{-e_{ij}/2}$ and the
+ordinary lambda length is $P_{ij}q^{-e_{ij}/2}$ after specialization.
+Boundary sides and initial triangulation edges have $P_{ij}=1$
+\cite[Definitions 14.4, 14.6, 15.1, 15.3 and Theorem 15.6]{ft}.
+Substitution in ordinary Ptolemy gives, for four vertices in cyclic order,
+\begin{equation}\label{pt}
+ P_{ac}P_{bd}=q^{(D-e_{ab}-e_{cd})/2}P_{ab}P_{cd}
+              +q^{(D-e_{ad}-e_{bc})/2}P_{ad}P_{bc},
+ \qquad D=e_{ac}+e_{bd}.
+\end{equation}
+The exponents are zero or one. Each nontrivial two-against-two cut
+gives a factor of $q$ to the pair of sides that both have like-colored ends.
+
+
+\begin{center}
+\begin{tikzpicture}[baseline=(current bounding box.center)]
+\coordinate (p0) at (-1.2900,0.0000);
+\coordinate (p1) at (-0.9122,0.9122);
+\coordinate (p2) at (0.0000,1.2900);
+\coordinate (p3) at (0.9122,0.9122);
+\coordinate (p4) at (1.2900,0.0000);
+\coordinate (p5) at (0.9122,-0.9122);
+\coordinate (p6) at (0.0000,-1.2900);
+\coordinate (p7) at (-0.9122,-0.9122);
+\draw[thin,black!70] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--cycle;
+\draw[black!60,thin] (p1)--(p7);
+\draw[black!60,thin] (p2)--(p7);
+\draw[black!60,thin] (p2)--(p6);
+\draw[black!60,thin] (p2)--(p5);
+\draw[black!60,thin] (p2)--(p4);
+\draw[blue!65!black,line width=1.15pt] (p0)--(p3);
+\draw[red!65!black,dashed,line width=1.0pt] (-1.1011,0.4561)--(1.1011,-0.4561);
+\fill (p0) circle (.65pt); \node[font=\scriptsize] at (-1.5093,0.0000) {0};
+\fill (p1) circle (.65pt); \node[font=\scriptsize] at (-1.0672,1.0672) {1};
+\fill (p2) circle (.65pt); \node[font=\scriptsize] at (0.0000,1.5093) {2};
+\fill (p3) circle (.65pt); \node[font=\scriptsize] at (1.0672,1.0672) {3};
+\fill (p4) circle (.65pt); \node[font=\scriptsize] at (1.5093,0.0000) {4};
+\fill (p5) circle (.65pt); \node[font=\scriptsize] at (1.0672,-1.0672) {5};
+\fill (p6) circle (.65pt); \node[font=\scriptsize] at (0.0000,-1.5093) {6};
+\fill (p7) circle (.65pt); \node[font=\scriptsize] at (-1.0672,-1.0672) {7};
+\end{tikzpicture}\qquad\qquad \begin{tikzpicture}[baseline=(current bounding box.center)]
+\coordinate (p0) at (-1.2900,0.0000);
+\coordinate (p1) at (-1.1172,0.6450);
+\coordinate (p2) at (-0.6450,1.1172);
+\coordinate (p3) at (0.0000,1.2900);
+\coordinate (p4) at (0.6450,1.1172);
+\coordinate (p5) at (1.1172,0.6450);
+\coordinate (p6) at (1.2900,0.0000);
+\coordinate (p7) at (1.1172,-0.6450);
+\coordinate (p8) at (0.6450,-1.1172);
+\coordinate (p9) at (0.0000,-1.2900);
+\coordinate (p10) at (-0.6450,-1.1172);
+\coordinate (p11) at (-1.1172,-0.6450);
+\draw[thin,black!70] (p0)--(p1)--(p2)--(p3)--(p4)--(p5)--(p6)--(p7)--(p8)--(p9)--(p10)--(p11)--cycle;
+\draw[black!60,thin] (p1)--(p11);
+\draw[black!60,thin] (p2)--(p11);
+\draw[black!60,thin] (p3)--(p11);
+\draw[black!60,thin] (p3)--(p10);
+\draw[black!60,thin] (p4)--(p10);
+\draw[black!60,thin] (p4)--(p9);
+\draw[black!60,thin] (p4)--(p8);
+\draw[black!60,thin] (p5)--(p8);
+\draw[black!60,thin] (p6)--(p8);
+\draw[blue!65!black,line width=1.15pt] (p0)--(p7);
+\draw[red!65!black,dashed,line width=1.0pt] (-1.2036,0.3225)--(1.2036,-0.3225);
+\fill (p0) circle (.65pt); \node[font=\scriptsize] at (-1.5093,0.0000) {0};
+\fill (p1) circle (.65pt); \node[font=\scriptsize] at (-1.3071,0.7546) {1};
+\fill (p2) circle (.65pt); \node[font=\scriptsize] at (-0.7547,1.3071) {2};
+\fill (p3) circle (.65pt); \node[font=\scriptsize] at (0.0000,1.5093) {3};
+\fill (p4) circle (.65pt); \node[font=\scriptsize] at (0.7546,1.3071) {4};
+\fill (p5) circle (.65pt); \node[font=\scriptsize] at (1.3071,0.7546) {5};
+\fill (p6) circle (.65pt); \node[font=\scriptsize] at (1.5093,0.0000) {6};
+\fill (p7) circle (.65pt); \node[font=\scriptsize] at (1.3071,-0.7546) {7};
+\fill (p8) circle (.65pt); \node[font=\scriptsize] at (0.7547,-1.3071) {8};
+\fill (p9) circle (.65pt); \node[font=\scriptsize] at (0.0000,-1.5093) {9};
+\fill (p10) circle (.65pt); \node[font=\scriptsize] at (-0.7547,-1.3071) {10};
+\fill (p11) circle (.65pt); \node[font=\scriptsize] at (-1.3071,-0.7547) {11};
+\end{tikzpicture}\\[3pt]
+{\small Two inputs from \cite[\S5.1]{kll}, redrawn with vertex labels.
+The dashed chord is $L$ and the thick solid chord is $\gamma$.}
+\end{center}
+
+\newpage
+\section{The two updates}
+Number the boundary vertices $0,1,\ldots,n$ starting at the source of
+$\gamma$. The vertices opposite $0$ relative to $L$ form one interval
+$[u,v]\subseteq[1,n]$. Call that side far and the source side near.
+Follow the triangles crossed by $\gamma$. At a crossed edge $(l,r)$,
+write $P_{0l},P_{0r}$ for the current values. The next triangle has
+third vertex $m$ with $l<m<r$. The edges $(l,r),(l,m),(m,r)$ all
+belong to the initial triangulation or to the boundary. Equation~\eqref{pt}
+therefore gives $P_{0m}$ by addition of the endpoint values, with the
+appropriate powers of $q$ on the summands. Keep the subinterval
+$[l,m]$ or $[m,r]$ containing the target. Equivalently, the calculation
+can start in the triangle at $0$ with both source edges of value~$1$.
+Diagonals of $T$ already have value~$1$.
+
+\begin{lemma}\label{strip}
+Before the first edge with endpoints on opposite sides, the current values
+are positive integers. While the endpoints lie on opposite sides, let
+$A$ denote the near value and $B$ the far value. The new value is
+\[
+ \begin{array}{c|c|c}
+ \text{side of }m&P_{0m}&\text{update if the next edge still crosses }L\\ \hline
+ \text{near}&A+B&A\gets A+B\\
+ \text{far}&B+qA&B\gets B+qA .
+ \end{array}
+\]
+On leaving this part of the strip the new pair is, up to order, either
+$(A,A+B)$ or $(B,B+qA)$. Subsequent values use only addition.
+\end{lemma}
+\begin{proof}
+If both endpoints are near, the quadrilateral has at least three near
+vertices, so both exponents in~\eqref{pt} vanish. If both are far,
+the interval $[l,r]$ is contained in $[u,v]$, so $m$ is far as well
+and the same conclusion holds. For a mixed edge and near $m$, three of
+the four vertices are near. For far $m$, each side of $L$ contains two
+vertices. The matching that pairs $0$ with the near endpoint has exponent
+one, which gives the second row of the table.
+
+The intervals visited are nested. If a mixed interval becomes pure far,
+the rest lies in $[u,v]$. If it becomes pure near, its far endpoint has
+been discarded and the new interval lies entirely before $u$ or after
+$v$. Thus all the mixed edges are consecutive. The two possible exit
+pairs follow by keeping the endpoint with the same side as $m$.
+\end{proof}
+
+\begin{proof}[Proof of the root assertion]
+Fix $z$ in the upper half-plane and write $\theta=\arg z\in(0,\pi)$.
+For the mixed part maintain $A(z),B(z)\ne0$ and
+\[
+ \frac{B(z)}{A(z)}\in S_\theta
+ :=\{\rho e^{it}:\rho>0,\ 0\le t\le\theta\}.
+\]
+This holds at entry since both values are positive constants. In the
+far update the ratio becomes $B/A+z$. In the near update it becomes
+$1/(1+A/B)$. Addition preserves a sector of angle less than $\pi$,
+and inversion takes $S_\theta$ to its reflection about the real axis.
+Both updates preserve the invariant. At a near exit the final value
+is a nonzero nonnegative linear combination of $A,B$. At a far exit it
+is such a combination of $B,zA$. In each case the two directions differ
+by at most $\theta$, so the combination is nonzero. The same argument
+covers a target reached during the mixed part. Conjugation excludes the
+lower half-plane. The updates preserve nonnegative coefficients and
+positive constant terms, which excludes all nonnegative real zeros.
+\end{proof}
+
+\newpage
+\section{A direct coefficient proof}
+Real-rootedness gives log-concavity by Newton's inequalities. The
+following argument proves the coefficient inequality without invoking
+a theorem about roots. It also gives a short independent Lean certificate
+for the conjecture.
+
+Write $a_i,b_i$ for the coefficients of a mixed pair $A,B$, using zeros
+outside their supports. Form the doubly infinite matrix
+\[
+ H_{2k,i}=a_{i-k},\qquad H_{2k+1,i}=b_{i-k}\qquad (i,k\in\mathbb Z).
+\]
+All its ordered minors of size two are nonnegative for a pair of
+nonnegative constants. Indeed, each row is supported in a single column
+and the support column is nondecreasing with the row index.
+
+Suppose a matrix has this minor property. Replacing each row $R_j$ by
+$u_j R_j+v_j R_{j+1}$, with $u_j,v_j\ge0$, preserves it. Expand any
+two-row determinant by bilinearity. When the original row indices
+satisfy $j<k$, every resulting pair stays ordered because $j+1\le k$,
+and a repeated row contributes zero. This covers $A\gets A+B$ by
+changing the even rows and $B\gets B+qA$ by changing the odd rows.
+It also covers any nonnegative combination $uA+vB$ as the even rows,
+and $uB+vqA$ as the odd rows. These are exactly the kinds of combination
+needed at and after the two exits in Lemma~\ref{strip}.
+For any one resulting sequence $(c_i)$ the minor of two consecutive
+translates, in columns $i,i+1$, gives
+\[
+ \det\begin{pmatrix}c_i&c_{i+1}\\ c_{i-1}&c_i\end{pmatrix}
+ =c_i^2-c_{i-1}c_{i+1}\ge0.
+\]
+
+\section{Two finite checks}
+In both diagrams on page~1 we use clockwise labels starting at the source.
+An arc is specified by its two endpoint labels. In Example~4 of
+\cite[\S5.1]{kll}, the far block is $[1,4]$ and the target is $3$.
+The five initial diagonal labels of the paper correspond, in order,
+to $(1,7),(2,7),(2,6),(2,5),(2,4)$. Mutating in directions
+$1,2,3,4,5$ in the printed matrix gives
+\[
+ 1+q,\quad 2+q,\quad 3+2q,\quad 1+4q+2q^2,\quad
+ \boxed{\,2+5q+2q^2\,}.
+\]
+At $q=2$ the last value is 20, whereas the cubic printed there gives 37.
+The corrected quadratic factors as $(2q+1)(q+2)$.
+
+For Figure~17 of Example~6, the drawn boundary has 12 vertices. The far
+block is $[1,6]$, the target is $7$, and the crossed edges are
+\[
+ (1,11),(2,11),(3,11),(3,10),(4,10),(4,9),(4,8),(5,8),(6,8).
+\]
+Replaying Ptolemy or the extended exchange matrix gives
+\[
+ \boxed{\,5+22q+26q^2+8q^3\,}.
+\]
+The degree-eight polynomial printed alongside Figure~17 is repeated in
+Table~4 for a multiple-curve drawing. Its degree-six coefficient violates
+log-concavity since $6^2<10\cdot4$. The cubic above is the result for the
+displayed single curve.
+
+\newpage
+\section*{Verification and scope}
+The formalization treats a triangulation as a binary tree rooted at the
+boundary edge $(0,n)$. An internal node with third vertex $k$ has
+children triangulating $[l,k]$ and $[k,r]$. This is the recursive
+decomposition of every triangulation obtained by removing its root triangle.
+At the root the bookkeeping values are $P_{00}=0$ and $P_{0n}=1$.
+At nodes with $l=0$, the new value is the prescribed initial
+edge $P_{0k}=1$. At every other node it is the exchange~\eqref{pt}.
+The proof of identification in Lean derives each update from
+\eqref{pt} and the unit labels on the triangulation.
+
+The general theorems in the supplement take the normalized Ptolemy
+model as input. Fomin--Thurston's geometric identification of that model
+with cluster variables is used in its published form \cite{ft}.
+The finite checks on page~3 are also included as equalities of full
+coefficient sequences for the indicated triangulations.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Formal statement (namespace \texttt{DiskLamination}) & Conclusion\\
+\midrule
+\texttt{ptolemy\_disk\_log\_concave} & every interior coefficient inequality\\
+\texttt{ptolemy\_disk\_negative\_roots} & every complex root is real and negative\\
+\texttt{Examples.octagon\_coefficients} & coefficients for Example 4\\
+\texttt{Examples.dodecagon\_coefficients} & coefficients for Figure 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The root proof in Lean expresses the sector argument using the two
+oriented areas $\det(A,B)$ and $\det(B,zA)$, where
+$\det(a,b)=\Re(a)\im(b)-\im(a)\Re(b)$. Both are nonnegative throughout
+the mixed part when $\im z>0$. This formulation also handles the
+zero bookkeeping value at vertex $0$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{ft} S. Fomin and D. Thurston, \emph{Cluster algebras and
+triangulated surfaces. Part II: Lambda lengths}. Mem. Amer. Math. Soc.
+\textbf{255} (2018), no.~1223.
+\href{https://arxiv.org/abs/1210.5569}{arXiv:1210.5569}.
+\bibitem{kll} W. Kang, K. Lee and E. Lim, Unimodality and cluster
+algebras from surfaces, \emph{European J. Combin.} \textbf{136} (2026),
+104392. \href{https://doi.org/10.1016/j.ejc.2026.104392}{doi:10.1016/j.ejc.2026.104392}.
+The disk conjecture and diagram numbers used here are those of
+\href{https://arxiv.org/abs/2508.04396v4}{arXiv:2508.04396v4}.
+\bibitem{tang} Q. Tang, Counterexamples to the Kang--Lee--Lim
+log-concavity conjecture (2026).
+\href{https://aixiv.online/pdf/2611.00002}{AIxiv:2611.00002}.
+\bibitem{tilepe} A. Til\`epe, Annular obstructions and skew-shape
+block identities (2026).
+\href{https://arxiv.org/abs/2611.14506v2}{arXiv:2611.14506v2}.
+\end{thebibliography}
+
+\paragraph{Preparation note.}
+Codex selected the problem, developed the proofs, wrote the Lean files,
+and drafted this review copy in response to a research brief. No individual
+author is assigned in this copy.
+\end{document}

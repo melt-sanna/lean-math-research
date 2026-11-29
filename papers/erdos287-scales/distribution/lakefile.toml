@@ -1,0 +1,75 @@
+name = "EgyptianDistribution"
+version = "0.1.0"
+defaultTargets = ["LogarithmicDensity"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
+
+[[require]]
+name = "BombieriVinogradov"
+git = "https://github.com/kimihiro64/bombieri-vinogradov.git"
+rev = "7a1748306e026825ed6a5555516cc2f28989b2ac"
+
+[[lean_lib]]
+name = "EgyptianCore"
+srcDir = ".."
+roots = ["Vendor.LemAGenMod", "PrimeWindow", "WideWindow", "AffineCounts", "AffineCRT", "AffineMoments", "AffinePrimeMoment", "AffineCriterion", "AffineBV", "DyadicPrimeMoment", "DyadicCertificate", "Density", "DifferencePatterns", "SparseHeights", "SieveTransfer", "Sequence"]
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PrimeGapsTheory"
+roots = ["PrimeGapsTheory"]
+
+[[lean_lib]]
+name = "PublishedDistribution"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "WeightedDistribution"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ScaledPrimeMass"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SharedMainTerm"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SharedFirstMoment"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SupportedError"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PositiveReference"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "FirstTransfer"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "SmoothError"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PrimeTransfer"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "ExceptionalScales"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "PrimeGapsCert"
+roots = ["PrimeGapsCert"]
+
+[[lean_lib]]
+name = "LogarithmicDensity"
+leanOptions = { warningAsError = true }

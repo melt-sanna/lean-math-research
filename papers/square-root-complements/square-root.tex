@@ -1,0 +1,175 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\begin{center}
+{\Large\bfseries Exact self-sum complements at the square-root scale}\\[5pt]
+{\large A bound in terms of difference multiplicity}
+\end{center}
+{\centering\ProjectCredit\par}\medskip
+\medskip
+\noindent
+For a finite abelian group $G$ and $T\subseteq G$, put
+$c_T(h)=|\{x\in T:x+h\in T\}|$. We seek a set $A$ whose pairwise
+sums, allowing equal summands, are exactly $G\setminus T$.
+
+\begin{theorem}
+Let $n=|G|\ge 2^{1024}$, and suppose doubling on $G$ is injective.
+If $|T|\le 2^{-72}\sqrt n$ and $c_T(h)\le n^{1/4}$ for each $h\ne0$,
+then there is a set $A\subseteq G$ such that $A+A=G\setminus T$.
+\end{theorem}
+In particular this holds in $\Z/n\Z$ for every odd $n$ in the stated range.
+It includes every $T$ of the stated size whose nonzero ordered differences
+occur at most once. The constants allow room in the concentration estimates.
+
+For prime $n$, Alon's Theorem 2.1 gives a uniform guarantee for
+$|T|\le c\sqrt{n/\log n}$ [1]. For the difference-bounded class the
+theorem above removes the logarithmic loss in this sufficient condition.
+The assumption on $c_T$ leaves the unrestricted threshold open.
+Chae and Lee give bounds up to polylogarithmic factors for general
+$k$-fold sums [2]. Alon and Pham obtain an upper bound on the
+unrestricted threshold via random Cayley graphs [3].
+
+\section*{Encoding prescribed sums}
+Join distinct $x,y\in G$ when $x+y\in T$. The maximum degree is at most
+$|T|$. For $x\ne y$, translating a common neighbor by $x$ injects the
+common neighborhood into the set counted by $c_T(y-x)$.
+Put $C=\max_{h\ne0}c_T(h)$. Call $x$ safe if $2x\notin T$.
+Doubling is injective, so at most $|T|$ vertices are unsafe.
+
+For each $g\notin T$ take the matching of distinct safe pairs
+$\{x,g-x\}$. At most one $x$ is paired with itself, and at most
+$2|T|$ values have an unsafe endpoint. There are at least
+$(n-1-2|T|)/2$ pairs. They are nonedges. It suffices to find one
+independent set containing a pair from each matching. Intersecting
+that set with the safe vertices preserves those pairs and prevents
+forbidden doubled sums.
+
+\section*{One round of selection}
+Suppose the remaining graph has maximum degree at most $D\ge1$.
+Independently mark vertices with probability $r=1/(8D)$. Add all
+isolated marks to the independent set. For the next round retain $v$
+if its closed neighborhood $N[v]$ has no marks and an independent
+coin succeeds, with probability $1/[2(1-r)^{|N[v]|}]$. Bernoulli's
+inequality and $r(D+1)\le1/4$ validate these coins. Each vertex
+survives with probability $1/2$. Two distinct vertices survive together
+with probability at least $1/4$, by counting the union of their closed
+neighborhoods. Retained vertices have no neighbors among the selected marks.
+
+\newpage
+\section*{Keeping enough pairs for later rounds}
+Let $X$ count successful tests of independent bits with success biases $p_j$.
+Suppose bit $j$ occurs in $c_j\le L$ tests, and each of the $m$ tests
+reads bits with total bias at most $b$. Then
+$\sum_j p_j(1-p_j)c_j^2\le Lmb$, by bounding one factor $c_j$ by $L$
+and counting weighted incidences by tests. Reveal the bits in order.
+The two possible conditional means of $X$ after revealing bit $j$
+differ by at most $c_j$. For $t c_j\le1$, the corresponding centered
+martingale increment has conditional exponential moment at most
+$\exp(t^2 p_j(1-p_j)c_j^2)$, using $e^v\le1+v+v^2$ for $|v|\le1$.
+Iterating conditional expectations and applying Markov's inequality
+with $t=2a/s$ bound either tail of width $s$ by $e^{-a}$ if
+$2aL\le s$ and $4aLmb\le s^2$.
+
+For a fixed vertex $v$, upper-bound its new degree by ignoring the mark
+at $v$ in the survival tests for its neighbors. Each such test has
+expectation at most $1/[2(1-r)]$. Any other mark can affect at most
+$C+1$ of those tests, by the codegree bound. Each keep coin is read
+at most once. For an $m$-pair matching, the number of surviving pairs has
+mean at least $m/4$. Each mark is read by at most $D+1$ pair tests,
+since the matching is disjoint, and each keep coin by at most one.
+In both applications $b\le4$, since at most two keep coins and at most
+$2(D+1)$ marks enter any test. Thus, except for probability $e^{-a}$
+per vertex or matching respectively, the corresponding bounds are
+\[
+ D_{\rm new}(v)\le D/[2(1-r)]+\varepsilon,\qquad
+ m_{\rm new}\ge (1/4-\beta)m .
+\]
+For the first bound require $2a(C+1)\le\varepsilon$ and
+$16a(C+1)D\le\varepsilon^2$. For the second require
+$2a(D+1)\le\beta m$ and $16a(D+1)\le\beta^2m$.
+
+\section*{Covering previously unrepresented sums}
+A particular pair $e=\{v,w\}$ is selected if both endpoints are marked
+and $B_e=N(v)\cup N(w)$ contains no marks. Its probability is
+$p_e=r^2(1-r)^{|B_e|}\ge r^2/2$. For distinct matching pairs,
+$|B_e\cap B_f|\le4C$. Their requirements either conflict or have joint
+probability at most $p_ep_f(1-r)^{-4C}$. When $4rC\le1/2$, this is
+at most $p_ep_f(1+8rC)$. If $Z$ counts selected pairs, then
+$\mu=\E Z\ge mr^2/2$ and $\operatorname{Var}Z\le\mu+8rC\mu^2$.
+Consequently
+\[
+ \Prob(Z=0)\le 2/(mr^2)+8rC.
+\]
+The coverage and retention estimates apply to the same outcome.
+Suppose the sum of the exceptional probabilities over all vertices
+and matchings is at most $1/2$ and the expected number left uncovered
+is at most $u'/4$. The number of exceptions plus the number uncovered
+divided by $u'$ then has expectation at most $3/4$. An outcome where
+this quantity is less than one preserves all bounds and leaves fewer
+than $u'$ uncovered targets.
+
+\newpage
+\section*{Parameters and termination}
+Set $k=\lfloor\log_{65536}n\rfloor$, $q=2^k$, $d=q^8/2^{64}$,
+and $x_i=d/2^i$. For $0\le i\le k$ maintain the bounds
+\[
+ D_i=x_i(1+i/k),\quad z_i=2^{64}x_i^2(2-i/k),\quad
+ u_i=n/2^{40i}.
+\]
+These bound, respectively, maximum degree from above, candidate pairs
+per pending target from below, and pending targets from above.
+Initially $q^{16}\le n<2^{16}q^{16}$, so $|T|\le d=D_0$.
+Also $2z_0+1+2d\le n$ and $u_0=n$. In a round take $D=D_i$,
+$a=64k$, $\varepsilon=D/(16k)$ and $\beta=1/(8k)$.
+
+For $k\ge64$, induction gives $2^{40}k\le q$. Also $C\le16q^4$. Hence
+\[
+ 2^{50}k^3(C+1)\le q^7/2^{64}\le D,\qquad
+ 2^{55}D^2\le z_i.
+\]
+The latter uses $x_i\le D\le2x_i$. Substitution gives all four
+concentration inequalities for every $m\ge z_i$.
+Furthermore $4rC\le1/2$ and
+\[
+ 2/(z_i r^2)=128D^2/z_i\le2^{-44},\qquad 8rC=C/D\le2^{-44}.
+\]
+The expected number left is at most $u_{i+1}/4$.
+Since $4n\le2^{64k}\le e^{64k}$, the sum of all exceptional
+probabilities is at most $2ne^{-a}\le1/2$.
+
+Direct expansion gives
+$D_{i+1}\ge D/2+D/(4k)$ and
+$z_{i+1}\le z_i/4-z_i/(8k)$.
+The former upper-bounds $D/[2(1-r)]+\varepsilon$, since
+$D/[2(1-r)]\le D/2+1$ and $D\ge16k$.
+Repeat the round in the retained induced graph, restricting
+each pending matching to its surviving pairs. Codegrees can only
+decrease. All selected vertices together are independent. Finally
+$n<2^{40k}$, so $u_k<1$. Every target has a selected pair, proving
+the theorem.
+
+\section*{Formal verification and references}
+The accompanying Lean 4 development proves the group statement in
+\texttt{ExactSum.square\_root} and the odd cyclic case in
+\texttt{ExactSum.cyclic}. The latter uses the equivalent integral
+hypotheses $2^{144}|T|^2\le n$ and $c_T(h)^4\le n$.
+\begin{enumerate}\raggedright\setlength{\itemsep}{1pt}
+\item N. Alon, \href{https://web.math.princeton.edu/~nalon/PDFS/sumset.pdf}{Large sets in finite fields are sumsets}, J. Number Theory (2007).
+\item J. Chae and H. Lee, \href{https://arxiv.org/abs/2610.08629}{Random Cayley sum hypergraphs and $k$-fold sumsets}, arXiv:2610.08629.
+\item N. Alon and H. T. Pham, \href{https://arxiv.org/abs/2509.02561}{Random Cayley graphs and random sumsets}, arXiv:2509.02561.
+\end{enumerate}
+\end{document}

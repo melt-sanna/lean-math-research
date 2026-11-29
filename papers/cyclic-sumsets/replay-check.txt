@@ -1,0 +1,31 @@
+Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)
+lake env leanchecker -v AlonSampling
+replaying AlonSampling
+exit 0
+lake env leanchecker -v AlonDictionary
+replaying AlonDictionary
+exit 0
+lake env leanchecker -v AlonRectangles
+replaying AlonRectangles
+exit 0
+lake env leanchecker -v AlonFourier
+replaying AlonFourier
+exit 0
+lake env leanchecker -v AlonTails
+replaying AlonTails
+exit 0
+lake env leanchecker -v AlonCounting
+replaying AlonCounting
+exit 0
+lake env leanchecker -v AlonHitting
+replaying AlonHitting
+exit 0
+lake env leanchecker -v AlonGlobalBound
+replaying AlonGlobalBound
+exit 0
+lake env leanchecker -v AlonAsymptotic
+replaying AlonAsymptotic
+exit 0
+lake env leanchecker -v Audit
+replaying Audit
+exit 0

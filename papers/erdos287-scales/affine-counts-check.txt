@@ -1,0 +1,2 @@
+'EgyptianWindow.AffineCounts.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS AffineCounts kernel replay

@@ -1,0 +1,17 @@
+Lake version 5.0.0-src+f054605 (Lean version 4.32.1)
+636352f0fef47b19d7d5de364858ccee2317fd66
+520045ab14e26149ee970e2e617ca04b09bde5d6
+✔ [2761/2768] Built Fibres (2.9s)
+✔ [2762/2768] Built RankAxes (3.4s)
+✔ [2763/2768] Built Sampling (3.8s)
+✔ [2764/2768] Built Dense (3.3s)
+✔ [2765/2768] Built Represented (3.3s)
+✔ [2766/2768] Built DoubledTutte (4.2s)
+✔ [2767/2768] Built FieldThreshold (4.4s)
+Build completed successfully (2768 jobs).
+'FieldThreshold.exact_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldThreshold.binary_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldThreshold.fixed_field_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldThreshold.matching_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FieldThreshold.field_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Results.TutteThreshold.thm_1_1_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]

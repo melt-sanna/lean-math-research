@@ -1,0 +1,28 @@
+ℹ [3247/3257] Built AlonCounting (2.8s)
+info: AlonCounting.lean:76:0: 'AlonCounting.exists_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCounting.lean:77:0: 'AlonCounting.count_to_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3248/3257] Built AlonTails (3.5s)
+info: AlonTails.lean:90:0: 'AlonTails.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3249/3257] Built AlonSampling (4.1s)
+info: AlonSampling.lean:72:0: 'AlonSampling.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonSampling.lean:115:0: 'AlonSampling.sample_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3250/3257] Built AlonRectangles (4.9s)
+info: AlonRectangles.lean:85:0: 'AlonRectangles.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonRectangles.lean:218:0: 'AlonRectangles.rectangle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3251/3257] Built AlonHitting (3.8s)
+info: AlonHitting.lean:81:0: 'AlonHitting.hit_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3252/3257] Built AlonDictionary (3.5s)
+info: AlonDictionary.lean:78:0: 'AlonDictionary.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3253/3257] Built AlonFourier (5.9s)
+info: AlonFourier.lean:152:0: 'AlonFourier.cover_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3254/3257] Built AlonGlobalBound (8.0s)
+info: AlonGlobalBound.lean:93:0: 'AlonGlobalBound.controls' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonGlobalBound.lean:216:0: 'AlonGlobalBound.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonGlobalBound.lean:260:0: 'AlonGlobalBound.finite_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3257] Built AlonAsymptotic (6.2s)
+info: AlonAsymptotic.lean:75:0: 'AlonAsymptotic.fifth_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonAsymptotic.lean:137:0: 'AlonAsymptotic.logarithmic_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3256/3257] Built Audit (3.7s)
+info: Audit.lean:15:0: 'AlonAsymptotic.logarithmic_refinement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Audit.lean:16:0: 'prime_non_sumset' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3257 jobs).

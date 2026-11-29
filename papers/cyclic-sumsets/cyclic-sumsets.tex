@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A logarithmic refinement for dense sets that are not self-sumsets},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\setlength{\parskip}{2pt}
+\title{A logarithmic refinement for dense sets\\ that are not self-sumsets}
+\author{\ProjectCredit}\date{}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle
+\vspace{-3em}
+\begin{abstract}\raggedright
+For every sufficiently large \(n\), there is a subset of \(\Z/n\Z\) of size at least
+\(n-37056\,n^{3/5}(\log n)^{4/5}\) that cannot be written as \(A+A\).
+This refines the logarithmic factor in the explicit parameter choice of Alon and Pham. The proof combines uniform estimates for popular sums with a second-moment estimate for the sum of two independently sampled subsets. The complete cyclic-group theorem is formalized in Lean.
+\end{abstract}
+
+\section{The bound}
+Write \(2A=A+A=\{a+b:a,b\in A\}\), allowing \(a=b\). For prime \(p\), Alon asked how many residues can be deleted from \(\Z/p\Z\) while guaranteeing that the remainder is \(2A\) for some \(A\). His conjecture predicts a threshold of order \(\sqrt p\) up to powers of \(\log p\) \cite[Conjecture 4.3]{alon}. Alon and Pham reduced the exponent in the upper bound to \(3/5\). Their proof of Theorem 5 yields \(O(n^{3/5}(\log n)^{19/10})\); they note explicitly that they did not optimize the logarithmic factor in their independence estimate \cite[\S3]{ap}. Chae and Lee extend the polynomial-exponent estimate to higher-fold sumsets \cite[Theorem 1.3]{cl}.
+
+\begin{theorem}\label{main}
+For every sufficiently large integer \(n\), there exists \(T\subseteq G=\Z/n\Z\) such that
+\[
+  |T|\le 37056\, n^{3/5}(\log n)^{4/5}
+  \quad\text{and}\quad
+  A+A\ne G\setminus T\quad\text{for every }A\subseteq G.
+\]
+\end{theorem}
+All logarithms are natural. The constant records one choice of parameters. A first set \(F\) prevents any large \(A\) from having \(2A\) disjoint from \(F\). Counting then supplies a small additional set of forbidden values.
+
+\begin{lemma}\label{hit}
+Let \(b\ge2\). Suppose fewer than \(b^2\) families of subsets of \(G\) are given, with family \(j\) containing at most \(b^{d_j}\) sets. For \(q>0\) there is a set \(F\) of size at most \(\ceil{qn}\) such that every member \(D\) of family \(j\) disjoint from \(F\) satisfies \(q|D|\le(d_j+2)\log b\).
+\end{lemma}
+\begin{proof}
+Draw \(\ceil{qn}\) independent uniform residues with replacement. The probability of missing \(D\) is at most \(e^{-q|D|}\). The probability of missing any member above its stated bound is less than one by summing over the families.
+\end{proof}
+
+\newpage
+\section{Two estimates for the representation function}
+Fix \(2\le k\le s\le n\) and \(L\ge\max\{1,\log(4n)\}\). For a set \(A\) of size \(s\) put \(r(g)=|\{(a,b)\in A^2:a+b=g\}|\). There exists \(F\), of size at most \(2\ceil{qn}\), with the following two properties. Whenever \(2A\) is disjoint from \(F\),
+\begin{align}
+ |\{g:r(g)\ge t\}|&\le \frac{1027s^2L^2}{qt^2}
+       &&(1\le t\le s), \label{popular}\\
+ |X+Y|&\le B:= (2k+2)L/q
+       &&(X,Y\subseteq A,\ |X|=|Y|=k). \label{rect}
+\end{align}
+
+For \eqref{popular}, we use a finite version of Alon and Pham's Fourier sampling argument at every integer threshold \cite[Lemma 9, Theorem 12]{ap}. Write \(e_j(x)=e^{2\pi ijx/n}\), \(v_j=(\sum_{a\in A} e_j(a))^2\), \(z_j(g)=e_j(-g)\), and \(M=ns\). Orthogonality gives
+\[
+ \sum_j |v_j|=M,\qquad
+ \sum_j\operatorname{Re}(v_j z_j(g))=n r(g).
+\]
+Thus \(r/s\) is a convex combination of \(4n\) real functions taking values in \([-2,2]\). For each \(j\) and each \(\sigma\in\{-1,1\}\), use \(2\sigma\operatorname{Re} z_j\) with weight \((|v_j|+\sigma\operatorname{Re}v_j)/(4M)\), and \(-2\sigma\operatorname{Im} z_j\) with weight \((|v_j|+\sigma\operatorname{Im}v_j)/(4M)\). Their weighted sum gives the identity above.
+
+For \(m_t=\ceil{(32s/t)^2L}\), an average of \(m_t\) such functions approximates \(r/s\) uniformly within \(t/(4s)\). Indeed, draw independently from the displayed weights. Hoeffding's inequality for variables in \([-2,2]\) bounds the failure probability by \(2n\exp(-m_tt^2/(128s^2))<1\). The Lean proof obtains this sampling statement directly by exponential weighting. Threshold the average at \(t/(2s)\). The resulting set contains every \(g\) with \(r(g)\ge t\) and is contained in \(2A\). There are at most \((4n)^{m_t}\) possible tests for each \(t\), using a dictionary independent of \(A\). Lemma~\ref{hit} with \(b=4n\) gives a first list of forbidden residues. Since
+\[
+ (m_t+2)L\le 1027(s/t)^2 L^2,
+\]
+any root avoiding that list satisfies \eqref{popular}.
+
+For \eqref{rect}, apply Lemma~\ref{hit} again, to the single family of all sums of two \(k\)-element sets. It has at most \(n^{2k}\) members. Take \(F\) to be the union of the two lists. Every rectangle formed within \(A\) is contained in \(2A\), giving \eqref{rect}.
+
+\newpage
+\section{Sampling and summing the layers}
+Independent restrictions of the summands also appear in Chae and Lee's covering argument \cite[\S4.1]{cl}. Their tests cover an entire representation level. Here the expected number of covered values controls a sum over all levels.
+Choose \(X,Y\) independently and uniformly from the \(k\)-subsets of \(A\). For fixed \(g\), let \(Z\) count its ordered representations in \(X\times Y\). Put \(w=(k/s)^2\). Then \(\mu=\E Z=r(g)w\). Distinct representations of the same \(g\) have distinct first coordinates and distinct second coordinates. The probability of selecting both is therefore
+\[
+ \left(\frac{k(k-1)}{s(s-1)}\right)^2\le w^2.
+\]
+This gives \(\E Z^2\le\mu+\mu^2\). Cauchy--Schwarz, applied to \(Z\mathbf 1_{\{Z>0\}}\), gives \(\Prb(Z>0)\ge\mu/(1+\mu)\) when \(\mu>0\); the inequality also holds at zero. With \(\rho=(s/k)^2\), equation \eqref{rect} now gives
+\begin{equation}
+ \sum_{g\in G}\frac{r(g)}{r(g)+\rho}\le\E|X+Y|\le B. \label{truncated}
+\end{equation}
+
+We choose \(s/k=h\) integral, so \(R=\rho=h^2\) is an integer. Write \(H=1027s^2L^2/q\). For \(v\ge0\),
+\[
+ v\le 2R\,\frac{v}{v+R}+(v-R)_+.
+\]
+The first term controls \(\min(v,R)\). The total excess follows from \eqref{popular} and the estimate \(1/t^2\le1/(t-1)-1/t\) for \(t\ge2\):
+\[
+ \sum_g (r(g)-R)_+
+ =\sum_{t=R+1}^{s}|\{g:r(g)\ge t\}|
+ \le H/R.
+\]
+Together with \eqref{truncated} this yields
+\begin{equation}
+ s^2=\sum_g r(g)\le 2RB+H/R. \label{mass}
+\end{equation}
+This step retains the contribution of every representation level.
+
+For positive integers \(U,L\), with \(L\ge\log(4n)\), set
+\[
+ q=U^{-2},\qquad k=32U^2L,\qquad h=64UL,\qquad
+ s=kh=2048U^3L^2 .
+\]
+Assume \(s\le n\). We have \(B\le3kLU^2\), which gives \(2RB\le 3s^2/16\). Also \(H/R=1027s^2/4096<s^2/2\), contradicting \eqref{mass}. Hence a forbidden set \(F\) of size at most \(2\ceil{n/U^2}\) exists such that every root avoiding \(F\) has fewer than \(s\) elements. A larger root would contain one of size exactly \(s\).
+
+\newpage
+\section{Counting the remaining roots}
+Suppose \(U^6>n+1\) and \(2\ceil{n/U^2}+(U+1)6s\le n\). In \(G\setminus F\) take \(6s\) disjoint blocks with \(U\) elements each. Choosing one point per block gives \(U^{6s}>(n+1)^s\) distinct additional forbidden sets \(F'\). There are at most \((n+1)^s\) roots of size below \(s\), by recording a sorted list padded with a fresh symbol. At least one \(G\setminus(F\cup F')\) therefore has no root.
+
+Take \(L=\ceil{\log(4n)}\). For all sufficiently large \(n\),
+\((65536L^2)^5L^2\le n\), since \((\log n)^{12}=o(n)\). Let \(U\) be the largest integer with \(U^5L^2\le n\). Then \(U\ge65536L^2\) and
+\[
+ n<(U+1)^5L^2\le32U^5L^2,\qquad \ceil{n/U^2}\le32U^3L^2.
+\]
+In particular \(n+1<U^6\). The block condition holds because
+\[
+ 2\ceil{n/U^2}+(U+1)6s
+ \le (64+24576U)U^3L^2\le U^5L^2\le n.
+\]
+The forbidden set obtained by counting satisfies
+\[
+ |T|\le 12352U^3L^2,\qquad |T|^5\le 12352^5 n^3L^4.
+\]
+As \(L\le3\log n\) eventually, this proves Theorem~\ref{main} with the stated constant.
+
+\paragraph{Formal verification.}
+The accompanying Lean project proves the quantified statement of Theorem~\ref{main} as \texttt{AlonAsymptotic.logarithmic\_refinement}. The proof includes the Fourier approximation, finite second-moment estimate, existence of the forbidden set, counting argument, and asymptotic choice of parameters. The public problem remains open at the conjectured polynomial exponent \(1/2\).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{alon} N. Alon, \emph{Large sets in finite fields are sumsets}, Journal of Number Theory \textbf{126} (2007), 110--118. \href{https://web.math.princeton.edu/~nalon/PDFS/sumset.pdf}{Author's manuscript}.
+\bibitem{ap} N. Alon and H. T. Pham, \emph{Random Cayley graphs and random sumsets}, 2025. \href{https://arxiv.org/abs/2509.02561}{arXiv:2509.02561}.
+\bibitem{cl} J. Chae and H. Lee, \emph{Random Cayley sum hypergraphs and \(k\)-fold sumsets}, 2026. \href{https://arxiv.org/abs/2610.08629}{arXiv:2610.08629}.
+\end{thebibliography}
+\end{document}

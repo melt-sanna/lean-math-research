@@ -1,0 +1,26 @@
+2026-11-29T03:34:48.0670797+08:00
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+41BFD7BF5A3F9E58ACCC9DE70686C782662B3C21BCFF6284054205E54463F043
+lake env lean -DwarningAsError=true GKP.lean
+'GKP.triangle_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.boundary_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.problem_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.parameter_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.pure_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.problem_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.four_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GKP.three_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lake build
+ℹ [1057/1058] Built GKP
+info: .\.\.\.\GKP.lean:595:0: 'GKP.triangle_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:596:0: 'GKP.boundary_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:597:0: 'GKP.problem_6_5' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:598:0: 'GKP.parameter_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:599:0: 'GKP.pure_locus' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:600:0: 'GKP.problem_6_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:601:0: 'GKP.four_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\GKP.lean:602:0: 'GKP.three_is_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+exit 0

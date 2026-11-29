@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Two-distance colorings of integer graphs with steps r, s, and r+s}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{Two-distance colorings of integer graphs\\with steps $r$, $s$, and $r+s$}
+\author{\ProjectCredit}
+\date{}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+Let $0<r<s$ be coprime integers. We determine the chromatic number of the
+square of the graph on $\Z$ with steps $r,s,r+s$. Nine colors are necessary
+exactly for $(r,s)=(1,3),(2,3)$. Seven suffice exactly for
+$s\equiv 2r,4r\pmod 7$, and every other pair requires eight. The main
+construction maps the integers into eight equal sectors of a circle.
+A single interval of admissible slopes handles every $s\ge14$.
+The specialization $r=1$ answers a question of Benmedjdoub, Bouchemakh and
+Sopena. The proof includes a Lean formalization.
+\end{abstract}
+
+\section{The classification}
+Let $G_{r,s}$ have vertex set $\Z$, with $x$ and $y$ adjacent if
+$|x-y|\in\{r,s,r+s\}$. Write $\chi_2(G)$ for the least number of colors
+such that distinct vertices at distance at most two in $G$ receive different
+colors. In the case $r=1$, Benmedjdoub, Bouchemakh and Sopena
+\cite[\S 4]{bbs} characterized the parameters admitting seven colors and
+proved a general upper bound of nine. They asked for the exact value
+for all $s\ge3$ in \cite[\S 6]{bbs}.
+
+\begin{theorem}\label{main}
+For coprime integers $0<r<s$,
+\[
+ \chi_2(G_{r,s})=
+ \begin{cases}
+  9 & s=3,\\
+  7 & s\equiv 2r\ \text{or}\ 4r\pmod 7,\\
+  8 & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{corollary}\label{one}
+For $a\ge3$, the graph on $\Z$ with steps $1,a,a+1$ requires
+nine colors at $a=3$, seven at $a\equiv2,4\pmod7$, and eight at every
+remaining parameter.
+\end{corollary}
+
+The positive differences between vertices at distance one or two are precisely
+\begin{equation}\label{gaps}
+ \D=\{r,s,r+s,2r,2s,2(r+s),s-r,s+2r,2s+r\}.
+\end{equation}
+Indeed, a displacement is one signed step or a sum of two signed steps.
+Taking positive values gives~\eqref{gaps}; repeated entries represent the
+same constraint. The seven vertices in the closed neighborhood
+$A=\{0,\pm r,\pm s,\pm(r+s)\}$ form a clique in the square. Thus every
+proper coloring of the square uses at least seven colors.
+
+\newpage
+\section{A uniform eight-color construction}
+For integers $b>0$ and $m$, assign to $x$ the color
+\[
+ c(x)=\floor{mx/b}\bmod 8.
+\]
+This is the usual circular multiplier construction for distance graphs
+\cite{chz,bs}. We give a multiplier for the particular set~\eqref{gaps}.
+
+\begin{lemma}\label{test}
+The coloring $c$ separates all differences in $\D$ if
+\begin{equation}\label{sector}
+ b\le md\bmod 8b\le 7b\qquad(d\in\D),
+\end{equation}
+where the remainder is in $[0,8b)$.
+\end{lemma}
+\begin{proof}
+Write $md=8bq+v$. The difference between
+$\floor{(mx+v)/b}$ and $\floor{mx/b}$ is between one and seven
+whenever $b\le v\le7b$. Adding $8q$ preserves its nonzero residue.
+\end{proof}
+
+\begin{lemma}\label{upper}
+Every $G_{r,s}$ in Theorem~\ref{main} with $s\ne3$ has a two-distance
+coloring with eight colors.
+\end{lemma}
+\begin{proof}
+Suppose first that $s\ge14$. Take $b=s$ and choose $R\equiv r\pmod8$ in
+$[2s,2s+7]$. Then $2s\le R\le 5s/2$. We choose $m$ so that
+\[
+ mr\equiv R,\qquad ms\equiv s\pmod{8s}.
+\]
+Explicitly, write $R=r+8j$, take $u,v\in\Z$ with $ur+vs=1$, and put
+$m=1+8ju$. Then $mr=R-8jvs$ and $ms=s+8jus$.
+In the order of~\eqref{gaps}, representatives of the nine products $md$
+modulo $8s$ are
+\[
+ R,\ s,\ R+s,\ 2R,\ 2s,\ 2(R+s),\ 9s-R,\ s+2R,\ 2s+R .
+\]
+Each belongs to $[s,7s]$. In particular, the largest possible value
+of $2(R+s)$ is $7s$, and $9s-R$ lies between $13s/2$ and $7s$.
+Apply Lemma~\ref{test}.
+
+For $2\le s\le13$ with $s\ne3$, the following certificate contains
+a working ratio $m/b$ for each of the 55 coprime pairs. Ratios denote
+the indicated numerator and denominator.
+\[
+\begin{gathered}
+ 1/1,\ 23/20,\ 15/7,\ 19/7,\ 25/8,\ 41/11,\ 1/5,\ 7/5,\ 1/6,\\
+ 9/7,\ 9/11,\ 41/13,\ 11/4,\ 17/7,\ 9/8,\ 43/11,\ 25/13.
+\end{gathered}
+\]
+For each $s$ the table counts the values $1\le r<s$ coprime to $s$ for
+which at least one listed ratio passes all nine tests in~\eqref{sector}.
+The last row counts all eligible $r$. Both rows can be reproduced by
+looping over $r$, the 17 ratios and~\eqref{gaps}.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+s &2&4&5&6&7&8&9&10&11&12&13\\\hline
+\text{covered}&1&2&4&2&6&4&6&4&10&4&12\\
+\text{eligible}&1&2&4&2&6&4&6&4&10&4&12
+\end{array}
+\]
+\end{proof}
+
+\newpage
+\section{Seven colors and the exceptional pairs}
+The seven-color obstruction is an instance of the prime-tile periodicity
+theorem of Szegedy, in the form proved by Horak and Kim
+\cite[Theorem~16]{hk}. It also follows by lifting color classes to perfect
+codes in the triangular lattice and applying Dejter's classification
+\cite[Theorem~1]{dejter}. We recall the periodicity argument so the
+classification can be read and verified independently.
+
+Suppose $c$ is a proper seven-coloring of the square. Each translate of
+$A$ is a seven-clique, so it uses every color once. For the indicator $f$
+of one color class and the translation $E^az(x)=z(x+a)$ put
+$P=\sum_{a\in A}E^a$. Then $Pf=1$ and $P^7 f=7^6$. The translations
+commute, so reducing modulo seven gives
+\[
+ 0\equiv (P^7 f)(x)\equiv\sum_{a\in A}f(x+7a)\pmod 7 .
+\]
+The seven summands are zero or one. They are therefore all equal.
+Since $0,r,s\in A$, the function $f$ has periods $7r$ and $7s$, hence
+period seven by coprimality. This applies to each color.
+
+The seven members of $A$ must now be distinct modulo seven. In particular
+$r\not\equiv0\pmod7$. Normalize the residues by $r^{-1}$ and write
+$t=s/r$ in $\Z/7\Z$. The seven entries
+$0,\pm1,\pm t,\pm(1+t)$ are distinct precisely at $t=2,4$.
+Conversely, when the entries are distinct, reduction modulo seven gives
+a proper coloring: every forbidden difference is a difference of two
+members of $A$, and hence has nonzero residue.
+This proves the seven-color criterion.
+
+Finally, for $(r,s)=(1,3)$ formula~\eqref{gaps} gives
+$\D=\{1,\ldots,8\}$, and for $(2,3)$ it adds just $10$ to that set.
+The vertices $0,\ldots,8$ form a clique in both squares, and reduction
+modulo nine colors both. For all remaining pairs the seven-color criterion
+and Lemma~\ref{upper} give Theorem~\ref{main}.
+
+\paragraph{Related bounds.}
+The nine linear forms in~\eqref{gaps} also define a two-dimensional torus
+in the setting of Jain and Kravitz \cite[\S 2.3]{jk}. The point
+$(1/7,2/7)$ separates each of the nine forms from an integer by at least
+$1/7$. The density lemmas of Giri and Kravitz \cite{gk} then give an eight-color
+bound outside a finite set of primitive directions. Lemma~\ref{upper} gives the
+cutoff $s\ge14$ directly and certifies the exact exceptions below it.
+
+\paragraph{Example.}
+For $(r,s)=(1,6)$ the construction uses $m=15$, $b=7$.
+The nine remainders in~\eqref{gaps} are
+$15,34,49,30,12,42,19,8,27$ modulo $56$.
+All belong to $[7,49]$. The seven-color criterion fails at $6\bmod7$,
+so this example needs exactly eight colors.
+
+\newpage
+\section*{Checking the finite certificate}
+The following Python function implements the check in Lemma~\ref{upper}.
+Its input is the list of 17 integer pairs $(m,b)$ displayed there.
+The assertion reports the first parameter pair lacking a witness.
+
+\begin{verbatim}
+from math import gcd
+
+def check(slopes):
+    count = 0
+    for s in range(2, 14):
+        for r in range(1, s):
+            if s == 3 or gcd(r, s) != 1:
+                continue
+            D = (r, s, r+s, 2*r, 2*s, 2*(r+s), s-r,
+                 s+2*r, 2*s+r)
+            assert any(all(b <= (m*d) % (8*b) <= 7*b
+                           for d in D) for m, b in slopes), (r, s)
+            count += 1
+    assert count == 55
+\end{verbatim}
+
+\noindent The Lean supplement checks the finite certificate as well as the
+unbounded result. In the \texttt{Triangular} namespace of
+\texttt{Triangular.lean}, the theorem \texttt{classification} proves
+attainment and minimality for the two-move graph definition.
+The theorem \texttt{originalFamily} gives Corollary~\ref{one}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bs} J. Barajas and O. Serra, On the chromatic number of circulant
+graphs, \emph{Discrete Math.} \textbf{309} (2009), 5687--5696.
+\href{https://doi.org/10.1016/j.disc.2008.04.041}{doi:10.1016/j.disc.2008.04.041}.
+\bibitem{bbs} B. Benmedjdoub, I. Bouchemakh and \'E. Sopena,
+2-distance colorings of integer distance graphs,
+\emph{Discuss. Math. Graph Theory} \textbf{39} (2019), 589--603.
+\href{https://doi.org/10.7151/dmgt.2040}{doi:10.7151/dmgt.2040}.
+\bibitem{chz} G. J. Chang, L. Huang and X. Zhu,
+Circular chromatic numbers and fractional chromatic numbers of distance graphs,
+\emph{European J. Combin.} \textbf{19} (1998), 423--431.
+\href{https://doi.org/10.1006/eujc.1997.0199}{doi:10.1006/eujc.1997.0199}.
+\bibitem{dejter} I. J. Dejter, Quasiperfect domination in triangular lattices,
+\emph{Discuss. Math. Graph Theory} \textbf{29} (2009), 179--198.
+\href{https://arxiv.org/abs/0903.3685}{arXiv:0903.3685}.
+\bibitem{gk} V. Giri and N. Kravitz, The structure of Lonely Runner spectra,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{180}, 343--361.
+\href{https://doi.org/10.1017/S0305004125101497}{doi:10.1017/S0305004125101497}.
+\bibitem{hk} P. Horak and D. Kim, Algebraic method in tilings (2016).
+\href{https://arxiv.org/abs/1603.00051}{arXiv:1603.00051}.
+\bibitem{jk} V. Jain and N. Kravitz, Relative Lonely Runner spectra,
+\emph{Combinatorial Theory} \textbf{6} (2026), no.~1.
+\href{https://arxiv.org/abs/2411.12684}{arXiv:2411.12684}.
+\end{thebibliography}
+
+\paragraph{Preparation note for the review copy.}
+Codex selected the problem, developed the construction, wrote the
+formalization and drafted the manuscript in response to a user's research
+brief. This copy is circulated to the requester for verification.
+\end{document}

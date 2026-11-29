@@ -1,0 +1,30 @@
+2026-11-29T03:14:30.3210933+08:00
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+mathlib4 v4.19.0 · c44e0c8ee63ca166450922a373c7409c5d26b00b
+SHA256 DiskLamination.lean 1fd07440f591d3d4276bf86e5c4761c45a87ff9848fab8c5fc4f0289b26bd0d0
+SHA256 NegativeRoots.lean 0b2929e8b3b0ebceafa79dca99c7b80e9197eba0679445e1e6d5e0f085973086
+
+lean -DwarningAsError=true -o DiskLamination.olean DiskLamination.lean
+'DiskLamination.disk_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiskLamination.ptolemy_disk_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0. Seconds 2.47.
+
+lake env lean -DwarningAsError=true NegativeRoots.lean (pinned mathlib environment, project module on LEAN_PATH)
+'DiskLamination.ptolemy_disk_negative_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0. Seconds 4.43.
+
+Repeat in the Lake project using the unmodified pinned mathlib source tree:
+lake env lean -DwarningAsError=true NegativeRoots.lean
+'DiskLamination.ptolemy_disk_negative_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code 0
+lake build
+ℹ [1041/1043] Replayed DiskLamination
+info: .\.\.\.\DiskLamination.lean:225:0: 'DiskLamination.disk_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\DiskLamination.lean:354:0: 'DiskLamination.ptolemy_disk_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1042/1043] Replayed NegativeRoots
+info: .\.\.\.\NegativeRoots.lean:226:0: 'DiskLamination.ptolemy_disk_negative_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+Exit code 0
+
+Independent matrix-mutation / Ptolemy cross-check:
+small-polygon cases {4: 4, 5: 75, 6: 756, 7: 5880, 8: 39600} phase transitions {(1, 1): 25049, (0, 1): 8625, (1, 0): 8625, (0, 0): 11540}

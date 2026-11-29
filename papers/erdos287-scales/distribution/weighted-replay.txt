@@ -1,0 +1,166 @@
+✔ [2765/2784] Built PrimeGapsTheory.Sieve.Common.Expansion (3.2s)
+✔ [3191/3200] Built PrimeGapsTheory.ArithmeticFunction.Rpow (3.6s)
+✔ [3195/3200] Built PrimeGapsTheory.Discrete.FinMulAntidiag (3.2s)
+✔ [3196/3205] Built PrimeGapsTheory.NumberTheory.Admissible (8.4s)
+✔ [3198/3206] Built PrimeGapsTheory.ForMathlib.Data.Nat.Squarefree (3.1s)
+✔ [3200/3206] Built PrimeGapsTheory.ForMathlib.NumberTheory.ArithmeticFunction.Defs (3.1s)
+✔ [3201/3207] Built PrimeGapsTheory.ArithmeticFunction.Basic (3.1s)
+✔ [3202/3209] Built PrimeGapsTheory.ForMathlib.Data.Nat.Choose.Basic (2.6s)
+✔ [3204/3212] Built PrimeGapsTheory.ArithmeticFunction.Totient (3.6s)
+✔ [3205/3212] Built PrimeGapsTheory.ForMathlib.Topology.Algebra.InfiniteSum.ENNReal (3.4s)
+✔ [3206/3212] Built PrimeGapsTheory.ForMathlib.IsMultiplicativeOn (5.1s)
+✔ [3207/3215] Built PrimeGapsTheory.ForMathlib.Topology.Algebra.InfiniteSum.Defs (2.8s)
+✔ [3208/3215] Built PrimeGapsTheory.ForMathlib.Algebra.Order.Field.Basic (2.7s)
+✔ [3209/3218] Built PrimeGapsTheory.Analysis.SpecificSums (3.4s)
+✔ [3212/3218] Built PrimeGapsTheory.Analysis.Zeta (4.2s)
+✔ [3213/3218] Built PrimeGapsTheory.ForMathlib.NumberTheory.Divisors (3.1s)
+✔ [3214/3221] Built PrimeGapsTheory.ArithmeticFunction.Tau (4.7s)
+✔ [3215/3221] Built PrimeGapsTheory.ForMathlib.Algebra.BigOperators.Finsupp.Basic (2.8s)
+✔ [3216/3230] Built PrimeGapsTheory.ForMathlib.NumberTheory.ArithmeticFunction.Moebius (3.8s)
+✔ [3223/3238] Built PrimeGapsTheory.ForMathlib.Analysis.SpecialFunctions.Log.Summable (3.9s)
+✔ [3229/3238] Built PrimeGapsTheory.ArithmeticFunction.ProdPrimePower (3.3s)
+✔ [3231/3241] Built PrimeGapsTheory.Sieve.PermissibleSupport.FunctionD0 (3.6s)
+✔ [3232/3241] Built PrimeGapsTheory.Sieve.SieveTruncation (3.5s)
+✔ [3233/3241] Built PrimeGapsTheory.ForMathlib.Data.Finsupp.Basic (2.7s)
+✔ [3234/3241] Built PrimeGapsTheory.ArithmeticFunction.FunctionG (4.4s)
+✔ [3235/3241] Built PrimeGapsTheory.Sieve.PermissibleSupport.FunctionW (4.3s)
+✔ [3236/3257] Built PrimeGapsTheory.Discrete.MaxRealAbs (3.5s)
+✔ [3370/3380] Built PrimeGapsTheory.ArithmeticFunction.Estimates (9.2s)
+✔ [3372/3381] Built PrimeGapsTheory.Sieve.PermissibleSupport.Basic (4.1s)
+✔ [3373/3385] Built PrimeGapsTheory.Arithmetic.Totient.Lcm (3.9s)
+✔ [3375/3385] Built PrimeGapsTheory.NumberTheory.PrimeSumEstimates (4.5s)
+✔ [3376/3385] Built PrimeGapsTheory.Arithmetic.Totient.Basic (4.0s)
+✔ [3377/3385] Built PrimeGapsTheory.Foundations.SieveDatum (4.2s)
+✔ [3378/3385] Built PrimeGapsTheory.ArithmeticFunction.LYTransform.Basic (7.3s)
+✔ [3379/3386] Built PrimeGapsTheory.Sieve.CRT (4.3s)
+✔ [3380/3386] Built PrimeGapsTheory.Arithmetic.Mertens.TauK (5.7s)
+✔ [3381/3410] Built PrimeGapsTheory.ArithmeticFunction.LYTransform.Estimate (4.8s)
+✔ [3400/3412] Built PrimeGapsTheory.Arithmetic.PrimeIndicator (2.7s)
+✔ [3402/3412] Built PrimeGapsTheory.Arithmetic.RestrictedReciprocalSum (5.0s)
+✔ [3403/3414] Built PrimeGapsTheory.Analysis.Simplex (3.0s)
+✔ [3404/3414] Built PrimeGapsTheory.NumberTheory.PrimeCountingZMod (4.9s)
+✔ [3406/3417] Built PrimeGapsTheory.ArithmeticFunction.LYTransform.Specialized (4.3s)
+✔ [3409/3417] Built PrimeGapsTheory.NumberTheory.PrimeCountingSubset (5.6s)
+✔ [3410/3418] Built PrimeGapsTheory.Sieve.S1.CRT (7.2s)
+✔ [3411/3421] Built PrimeGapsTheory.NumberTheory.LevelOfDistribution (4.8s)
+✔ [3413/3421] Built PrimeGapsTheory.Arithmetic.ConvergentSums (6.8s)
+✔ [3415/3421] Built PrimeGapsTheory.NumberTheory.BombieriVinogradov (5.3s)
+✔ [3417/3450] Built PrimeGapsTheory.Sieve.S1.Expansion (10s)
+✔ [3445/3539] Built PrimeGapsTheory.Sieve.Transforms.YmSubstitute (5.8s)
+✔ [3859/3870] Built PrimeGapsTheory.Sieve.Sums (4.3s)
+⚠ [3860/3871] Built PrimeGapsTheory.Sieve.BombieriVinogradov (6.1s)
+warning: PrimeGapsTheory/Sieve/BombieriVinogradov.lean:167:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3861/3877] Built PrimeGapsTheory.Analysis.SingularSeries (3.4s)
+✔ [3863/3878] Built PrimeGapsTheory.NumberTheory.PNT (6.6s)
+✔ [3864/3878] Built PrimeGapsTheory.Variational.SmoothApprox (11s)
+✔ [3865/3879] Built PrimeGapsTheory.Arithmetic.GammaLogSum (5.8s)
+✔ [3866/3879] Built PrimeGapsTheory.Sieve.Common.PrimeWindow (3.7s)
+✔ [3867/3879] Built PrimeGapsTheory.Sieve.S2m.DmEmOne (2.7s)
+✔ [3868/3879] Built PrimeGapsTheory.NumberTheory.DyadicPNT (7.1s)
+✔ [3869/3881] Built PrimeGapsTheory.Sieve.Transforms.YFromLambda (5.5s)
+✔ [3870/3881] Built PrimeGapsTheory.Foundations.MaynardSieveDatum (4.4s)
+⚠ [3872/3882] Built PrimeGapsTheory.Sieve.S2m.CRT (5.0s)
+warning: PrimeGapsTheory/Sieve/S2m/CRT.lean:54:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3874/3882] Built PrimeGapsTheory.Sieve.S2m.Error.Basic (6.0s)
+✔ [3875/3893] Built PrimeGapsTheory.Arithmetic.MaynardWeight (3.4s)
+✔ [3878/3893] Built PrimeGapsTheory.Arithmetic.SingularSeries (6.8s)
+✔ [3879/3894] Built PrimeGapsTheory.Arithmetic.Mertens.Shared (3.6s)
+✔ [3880/3901] Built PrimeGapsTheory.Arithmetic.LogDivSq (4.4s)
+✔ [3881/3901] Built PrimeGapsTheory.Sieve.S2m.Error.TauGrowth (6.8s)
+✔ [3883/3901] Built PrimeGapsTheory.Auxiliary.UnionBound (2.0s)
+✔ [3884/3903] Built PrimeGapsTheory.Arithmetic.RemovedPrimes (5.0s)
+⚠ [3885/3903] Built PrimeGapsTheory.Sieve.S2m.Error.WindowError (6.3s)
+warning: PrimeGapsTheory/Sieve/S2m/Error/WindowError.lean:96:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PrimeGapsTheory/Sieve/S2m/Error/WindowError.lean:189:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3886/3903] Built PrimeGapsTheory.Sieve.Transforms.YmRearrange (8.8s)
+✔ [3887/3905] Built PrimeGapsTheory.Sieve.Common.Decoupling (3.8s)
+✔ [3888/3905] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeHarmonic (6.4s)
+✔ [3889/3905] Built PrimeGapsTheory.Sieve.Common.Substitution.Basic (4.0s)
+✔ [3890/3906] Built PrimeGapsTheory.Sieve.S1.Decoupling (3.5s)
+✔ [3891/3906] Built PrimeGapsTheory.Sieve.S2m.Error.TauFourSums (5.5s)
+✔ [3892/3906] Built PrimeGapsTheory.Sieve.S1.RestrictSij (3.5s)
+✔ [3894/3906] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeDensity.GKernel (4.7s)
+✔ [3896/3912] Built PrimeGapsTheory.Sieve.Transforms.YmAjNeRj.Kernel (6.0s)
+✔ [3897/3912] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeDensity.PartialBounds (5.1s)
+✔ [3899/3912] Built PrimeGapsTheory.Sieve.S2m.Error.Main (6.7s)
+✔ [3901/3912] Built PrimeGapsTheory.Sieve.Transforms.YmAjNeRj.Harmonic (6.1s)
+✔ [3902/3912] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeDensity.DyadicTail (5.4s)
+✔ [3903/3912] Built PrimeGapsTheory.Arithmetic.MobiusLcm (3.2s)
+✔ [3904/3912] Built PrimeGapsTheory.Sieve.S2m.Error (4.7s)
+⚠ [3905/3912] Built PrimeGapsTheory.Sieve.S2m.QFactor (5.2s)
+warning: PrimeGapsTheory/Sieve/S2m/QFactor.lean:478:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PrimeGapsTheory/Sieve/S2m/QFactor.lean:479:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PrimeGapsTheory/Sieve/S2m/QFactor.lean:480:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: PrimeGapsTheory/Sieve/S2m/QFactor.lean:481:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3906/3912] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeDensity.Asymptotic (6.3s)
+✔ [3907/3912] Built PrimeGapsTheory.Sieve.Transforms.YmAjNeRj.Main (6.6s)
+✔ [3908/3912] Built PrimeGapsTheory.Sieve.Common.Substitution.FirstMoment (5.1s)
+✔ [3909/3912] Built PrimeGapsTheory.Arithmetic.Mertens.CoprimeDensity (4.0s)
+✔ [3910/3912] Built PrimeGapsTheory.Sieve.Transforms.YmAjNeRj (4.0s)
+✔ [3911/3912] Built PrimeGapsTheory.Sieve.Transforms.YmFromY (7.0s)
+✔ [3912/3912] Built PrimeGapsTheory.Sieve.S2m.MainCRT (5.9s)
+Build completed successfully (3912 jobs).
+'EgyptianWindow.AffineCRT.affine_weighted_error' depends on axioms: [propext, choice, Quot.sound]
+PASS WeightedDistribution kernel replay
+'EgyptianWindow.AffineCRT.normalized_prime_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ScaledPrimeMass kernel replay
+'EgyptianWindow.AffineCRT.quadratic_prime_shared' depends on axioms: [propext, choice, Quot.sound]
+PASS SharedMainTerm kernel replay
+'EgyptianWindow.AffineCRT.quadratic_first_shared' depends on axioms: [propext, choice, Quot.sound]
+PASS SharedFirstMoment kernel replay

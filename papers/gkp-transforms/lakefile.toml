@@ -1,0 +1,11 @@
+name = "gkp_transforms"
+version = "1.0.0"
+defaultTargets = ["GKP"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+
+[[lean_lib]]
+name = "GKP"

@@ -1,0 +1,8 @@
+Timestamp: 2026-11-29T02:51:01+08:00
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Command: lean -DwarningAsError=true Triangular.lean
+SHA-256 (Triangular.lean): 922e87579de83320c05943e42e300849ab75cb8132fd3412b45e35a5e6a47c0d
+'Triangular.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Triangular.originalFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit code: 0
+Wall time (seconds): 11.38

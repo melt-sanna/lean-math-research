@@ -1,0 +1,26 @@
+2026-11-29T04:29:12.3716645+08:00
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+c44e0c8ee63ca166450922a373c7409c5d26b00b
+08760C2954FC8C29A4C8F19EB5E29955C14B6B1A395457CCD7584592AB2A0A73
+lake env lean -DwarningAsError=true Hypercomb.lean
+'Hypercomb.count_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.roots_in_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.strong_sets_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.strong_sets_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.strong_sets_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.variable_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.variable_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hypercomb.question_1_10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+lake build
+ℹ [2502/2503] Built Hypercomb
+info: .\.\.\.\Hypercomb.lean:726:0: 'Hypercomb.count_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:727:0: 'Hypercomb.roots_in_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:728:0: 'Hypercomb.strong_sets_log_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:729:0: 'Hypercomb.strong_sets_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:730:0: 'Hypercomb.strong_sets_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:731:0: 'Hypercomb.variable_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:732:0: 'Hypercomb.variable_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: .\.\.\.\Hypercomb.lean:733:0: 'Hypercomb.question_1_10_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
+exit 0

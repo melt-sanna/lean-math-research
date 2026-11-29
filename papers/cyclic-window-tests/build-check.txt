@@ -1,0 +1,66 @@
+Lean (version 4.32.1, x86_64-w64-windows-gnu, commit f054605aea4b840552cca2e725580bffd1e1b704, Release)
+ℹ [3247/3259] Built AlonCounting (2.9s)
+info: AlonCounting.lean:76:0: 'AlonCounting.exists_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCounting.lean:77:0: 'AlonCounting.count_to_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3248/3259] Built AlonTails (3.6s)
+info: AlonTails.lean:90:0: 'AlonTails.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3249/3259] Built AlonSampling (4.2s)
+info: AlonSampling.lean:72:0: 'AlonSampling.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonSampling.lean:115:0: 'AlonSampling.sample_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3250/3259] Built AlonRectangles (5.0s)
+info: AlonRectangles.lean:85:0: 'AlonRectangles.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonRectangles.lean:218:0: 'AlonRectangles.rectangle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3251/3259] Built AlonHitting (3.8s)
+info: AlonHitting.lean:81:0: 'AlonHitting.hit_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3252/3259] Built AlonDictionary (3.8s)
+info: AlonDictionary.lean:78:0: 'AlonDictionary.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3253/3259] Built AlonProgressionTests (3.7s)
+info: AlonProgressionTests.lean:120:0: 'AlonProgressionTests.square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3254/3259] Built AlonFourier (6.3s)
+info: AlonFourier.lean:152:0: 'AlonFourier.cover_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3259] Built AlonCoarseBound (6.3s)
+info: AlonCoarseBound.lean:201:0: 'AlonCoarseBound.root_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3256/3259] Built AlonSpatial (4.4s)
+info: AlonSpatial.lean:93:0: 'AlonSpatial.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3257/3259] Built AlonCyclicRows (9.7s)
+info: AlonCyclicRows.lean:103:0: 'AlonCyclicRows.cyclic_dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCyclicRows.lean:176:0: 'AlonCyclicRows.all_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCyclicRows.lean:243:0: 'AlonCyclicRows.square_root_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3258/3259] Built AlonWindowScale (4.8s)
+info: AlonWindowScale.lean:51:0: 'AlonWindowScale.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3259 jobs).
+lake build exit 0
+Building the additional exact-representation theorem AlonResidual
+ℹ [996/1061] Replayed AlonTails
+info: AlonTails.lean:90:0: 'AlonTails.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1030/1061] Replayed AlonRectangles
+info: AlonRectangles.lean:85:0: 'AlonRectangles.union_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonRectangles.lean:218:0: 'AlonRectangles.rectangle_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1044/1061] Replayed AlonCounting
+info: AlonCounting.lean:76:0: 'AlonCounting.exists_hitting' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCounting.lean:77:0: 'AlonCounting.count_to_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1946/1985] Replayed AlonSampling
+info: AlonSampling.lean:72:0: 'AlonSampling.sample_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonSampling.lean:115:0: 'AlonSampling.sample_centered' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1947/1985] Replayed AlonDictionary
+info: AlonDictionary.lean:78:0: 'AlonDictionary.approximate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3252/3260] Replayed AlonFourier
+info: AlonFourier.lean:152:0: 'AlonFourier.cover_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3253/3260] Replayed AlonHitting
+info: AlonHitting.lean:81:0: 'AlonHitting.hit_families' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3254/3260] Replayed AlonCoarseBound
+info: AlonCoarseBound.lean:201:0: 'AlonCoarseBound.root_of_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3255/3260] Replayed AlonProgressionTests
+info: AlonProgressionTests.lean:120:0: 'AlonProgressionTests.square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3256/3260] Replayed AlonSpatial
+info: AlonSpatial.lean:93:0: 'AlonSpatial.grid_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3257/3260] Replayed AlonCyclicRows
+info: AlonCyclicRows.lean:103:0: 'AlonCyclicRows.cyclic_dense_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCyclicRows.lean:176:0: 'AlonCyclicRows.all_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AlonCyclicRows.lean:243:0: 'AlonCyclicRows.square_root_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3258/3260] Replayed AlonWindowScale
+info: AlonWindowScale.lean:51:0: 'AlonWindowScale.two_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [3259/3260] Built AlonResidual (5.5s)
+info: AlonResidual.lean:149:0: 'AlonResidual.every_large_modulus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (3260 jobs).
+lake build exit 0

@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Four rows determine two-sided binomial transforms of GKP triangles}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\partial_x}
+\newcommand{\T}{\mathsf T}
+\setlength{\parindent}{1.15em}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\begin{center}
+{\LARGE Four rows determine two-sided binomial\\[3pt] transforms of GKP triangles}
+\end{center}
+{\centering\ProjectCredit\par}\medskip
+\begin{abstract}
+For the six-parameter Graham--Knuth--Patashnik triangle, we determine all
+pairs of complex parameter vectors related by the two-sided affine binomial
+transform of Salas and Sokal. The first four nontrivial rows determine the
+identity at every order. For argument translation alone, three rows suffice.
+Both bounds are optimal. For fixed source and transform parameters we give
+all target parameters by a linear system with four unknowns, including on
+singular loci. The proof uses a propagation identity for two first-order
+differential recursions. The finite criteria and their sharpness have been
+formalized in Lean.
+\end{abstract}
+
+\section{The transform and its parameter locus}
+Write $\mu=(\alpha,\beta,\gamma,\alpha',\beta',\gamma')\in\C^6$.
+Starting from $T_{0,k}=\delta_{k,0}$ and setting entries outside the triangle
+to zero, define
+\[
+ T_{n,k}=(\alpha n+\beta k+\gamma)T_{n-1,k}
+       +(\alpha'n+\beta'k+\gamma')T_{n-1,k-1},\qquad n\ge1.
+\]
+Let $P_n(x;\mu)=\sum_k T_{n,k}x^k$. Given $s,\xi_0,\xi_1\in\C$ and
+$L=\xi_0+\xi_1x$, Salas and Sokal ask for all $\mu,\nu,s,\xi_0,\xi_1$
+such that, for every $n\ge0$,
+\begin{equation}
+ P_n(x;\nu)=\sum_{k=0}^n {n\choose k} P_k(x+s;\mu)L(x)^{n-k}.
+ \label{eq:target}
+\end{equation}
+This is Problem 6.5 of \cite{SS}. Its restrictions $s=0$ and $L=0$ are
+Problems 6.3 and 6.4, respectively.
+Associate to each parameter vector the triple
+\[
+ A_\mu=\alpha+\alpha'x,\quad
+ B_\mu=\alpha+\gamma+(\alpha'+\beta'+\gamma')x,\quad
+ C_\mu=\beta x+\beta'x^2.
+\]
+Summation of the entry recurrence yields
+$P_{n+1}=(nA_\mu+B_\mu)P_n+C_\mu P_n'$. Henceforth $(A,B,C)$ denotes
+the source triple evaluated at $x+s$, and hats denote the unshifted target.
+Write $\T_r(a,c)f=ra f+c f'$ and set
+\[
+ H=B+L,\qquad S=\T_1(A,C)B,\qquad G=\T_2(A,C)S,\qquad J=\T_3(A,C)G .
+\]
+\begin{theorem}\label{thm:main}
+Equation \eqref{eq:target} holds for every row if and only if it holds
+for $n=1,2,3,4$. Equivalently, the full parameter locus is defined by
+\begin{equation}
+ \widehat B=H,\quad
+ \T_1(\widehat A,\widehat C)H=S,\quad
+ \T_2(\widehat A,\widehat C)S=G,\quad
+ \T_3(\widehat A,\widehat C)G=J .
+ \label{eq:linear}
+\end{equation}
+When $L=0$, the first three rows suffice, or equivalently the last
+equation in \eqref{eq:linear} can be dropped.
+\end{theorem}
+\newpage
+
+\section{Generating every admissible target}
+Fix $\mu,s,\xi_0,\xi_1$ arbitrarily. Put
+$\widehat A=a+bx$, $\widehat C=cx+dx^2$ and $v=(a,b,c,d)^{\mathsf T}$.
+For each $(r,f,g)=(1,H,S),(2,S,G),(3,G,J)$, take the coefficient
+of $x^i$ in
+\begin{equation}
+ \big(rf,\;rxf,\;xf',\;x^2 f'\big)v=g,\qquad 0\le i\le r+1.
+ \label{eq:matrix}
+\end{equation}
+These coefficient rows form a $12\times4$ matrix $M$ and a column $y$.
+The degree bounds follow by induction from $\deg A,\deg B\le1$ and
+$\deg C\le2$, also after translation. For a pure shift use just the first
+seven rows of this matrix. The following formulas parametrize every fiber,
+including empty fibers.
+\begin{itemize}
+\item If $\operatorname{rank}[M\mid y]>\operatorname{rank}M$, there are no targets.
+\item Otherwise let $h=\operatorname{rank}M$. For $h>0$, choose any nonsingular
+$h\times h$ minor $M_{I,E}$, let $F$ be the complementary column set, and
+let $t$ run freely over $\C^{4-h}$. Set
+\[
+  v_F=t,\qquad v_E=M_{I,E}^{-1}(y_I-M_{I,F}t).
+\]
+For $h=0$, all four coordinates are free.
+\item With $H=h_0+h_1x$, return the target in the original parameter order,
+\[
+        \nu=(a,c,h_0-a,\;b,d,h_1-b-d).
+\]
+\end{itemize}
+Consistency ensures that the selected independent rows imply all remaining
+rows. Thus the prescription only uses ranks and inverses of constant
+matrices for the specified inputs.
+
+\subsection*{A description of all pure shifts}
+For $L=0$, set $U=\widehat A-A$, $V=\widehat C-C$, $W=B S'-2S B'$.
+By Theorem~\ref{thm:main} we must have $\widehat B=B$ and
+\[
+       BU+B'V=0,\qquad 2SU+S'V=0 .
+\]
+In the following list always impose $\deg U\le1$, $\deg V\le2$ and
+$V(0)=-C(0)$, exactly the coefficient-shape restrictions.
+\begin{itemize}
+\item If $B=0$, then $S=0$ and every such pair $U,V$ works.
+\item If $W\ne0$ as a polynomial, then $U=V=0$ is forced.
+This gives one target when $C(0)=0$, and none otherwise.
+\item Suppose $B\ne0$ and $W=0$. The second equation is dependent over
+$\C(x)$. For constant $B$, take $U=0$ and choose any admissible $V$.
+For nonconstant $B$, take $U=-B'h$, $V=Bh$ with arbitrary affine $h$
+satisfying $B(0)h(0)=-C(0)$.
+\end{itemize}
+For example the source $A=C=0$, $B=x$ gives $P_n=x^n$. At any shift $s$,
+every $\widehat B=x+s$, $\widehat A=u x$, $\widehat C=-ux(x+s)$ gives
+the same translated rows, for any $u\in\C$. The extra targets illustrate
+why equality of the two transported operators alone is insufficient.
+\newpage
+
+\section{Proof of finite determination}
+Let $F(t)=\sum_{n\ge0}P_n t^n/n!$ for any triple, and put
+$\log F(t)=\sum_{r\ge1}K_rt^r/r!$. All series are formal over $\C[x]$.
+The row recurrence gives $(1-At)F_t=BF+C\dd F$.
+Dividing by the unit $F$ and extracting coefficients yields
+\begin{equation}
+       K_1=B,\qquad K_{r+1}=\T_r(A,C)K_r,\quad r\ge1 .
+       \label{eq:cum}
+\end{equation}
+The right side of \eqref{eq:target} has EGF $e^{Lt} F_\mu(x+s,t)$.
+Thus the transform adds $L$ to the first cumulant and leaves all higher
+translated cumulants unchanged. The same equivalence holds modulo
+$t^{m+1}$ for any $m$, since formal logarithm and exponential are inverse
+on series with the prescribed constant terms.
+
+\begin{lemma}\label{lem:prop}
+Over a characteristic-zero differential integral domain, write
+$D_k y=ku y+v y'$ and $T_k y=ka y+c y'$. Suppose $r\ge1$ and
+$f_{k+1}=T_k f_k$ for $k\ge r$. If $D_r f_r=D_{r+1}f_{r+1}=0$,
+then $D_k f_k=0$ for every $k\ge r$.
+\end{lemma}
+\begin{proof}
+Set $S_0=f_r$, $G_0=f_{r+1}$. If $S_0=0$, all $f_k$ vanish. If
+$S_0\ne0$ and $v=0$, the first hypothesis forces $u=0$. Assume
+$S_0v\ne0$ and $D_k f_k=0$. Eliminating $u$ from $D_r S_0=0$
+and $D_k f_k=0$ gives $r S_0 f_k'=k S_0'f_k$ by cancellation
+of $v$. Substitution in $T_k$ now gives
+\[
+       r S_0 f_{k+1}=k G_0 f_k.
+\]
+The operator with weight $i+j$ satisfies the product rule
+$D_{i+j}(yz)=(D_i y)z+yD_jz$. Apply $D_{r+k+1}$ to the last displayed
+identity, assigning weights $r,k+1$ on the left and $r+1,k$ on
+the right. By hypothesis and induction, the only surviving term is
+$r S_0 D_{k+1}f_{k+1}=0$. Cancellation gives the induction step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+The cumulants of rows $1$ through $4$ are $B,S,G,J$. Applying the
+logarithm criterion to those rows gives exactly \eqref{eq:linear}.
+For sufficiency set $u=\widehat A-A$, $v=\widehat C-C$. The equations
+at weights $2,3$ give $D_2 S=D_3 G=0$. Apply Lemma~\ref{lem:prop}
+with $r=2$ to the source cumulants. Both recurrences therefore act
+identically on every $K_k$ with $k\ge2$. Equality of their second
+cumulants starts induction in \eqref{eq:cum}. The first cumulant already
+has the required difference, so exponentiation proves \eqref{eq:target}.
+When $L=0$, the first cumulants also agree. The equations at weights
+$1,2$ give $D_1B=D_2S=0$, and the same proof starts at $r=1$.
+\end{proof}
+The cancellation argument covers identically zero cumulants and
+coefficients. A zero at an individual value of $x$ does not affect
+cancellation in the polynomial domain.
+\newpage
+
+\section{Sharpness and prior work}
+The following triples are given \emph{before} translation. Write
+$\Delta_n$ for target row minus transformed source row.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Affine binomial transform & Pure argument shift\\
+\midrule
+$(A_\mu,B_\mu,C_\mu)$ & $(0,x,x)$ & $(0,x,x^2-x)$\\
+$(A_\nu,B_\nu,C_\nu)$ & $(x,1,x-2x^2)$ & $(x,1+x,0)$\\
+$(s,L)$ & $(0,1-x)$ & $(1,0)$\\
+Last agreeing row & $3$ & $2$\\
+First discrepancy & $\Delta_4=x^2$ & $\Delta_3=-x(x+1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the first column the transformed source and target both start with
+cumulants $1,x,x$. Their fourth cumulants are $x$ and $x+x^2$.
+In the second column both start with $x+1,x(x+1)$. The third cumulants
+are $(2x+1)x(x+1)$ and $2x^2(x+1)$. The first differing cumulant
+equals the first differing row, by the triangular logarithm relation.
+These examples establish optimality for Problems 6.3, 6.4 and 6.5.
+
+Th\'eor\^et's projective substitution formula already includes the shift
+for which the translated differential operator has GKP coefficient shape
+\cite{Th}. Barbero, Salas and Villase\~nor derived the EGF equation and
+studied parameter ambiguities for an unchanged triangle \cite{BSV}.
+Salas and Sokal obtained the generic pure-shift solutions by testing
+three nontrivial rows, and specifically asked for the missing
+lower-dimensional cases \cite[\S6.1]{SS}. Maier obtained transformation
+formulas including upper binomial operations \cite{Maier}.
+The result here concerns equality of the transformed \emph{rows} over
+the whole parameter space, even when the differential operators differ.
+It gives an optimal cutoff and constructs every admissible target at
+fixed transform data.
+
+\paragraph{Formal verification.}
+The companion Lean file proves the coefficient recurrence, the equivalence
+for the literal binomial sum in \eqref{eq:target}, its finite linear
+criterion, the pure-shift cutoff, and the two optimality assertions.
+It works over any characteristic-zero field. The formal proof uses
+binomial convolution and the moment--cumulant recursion in place of
+the formal logarithm. Its main declarations are
+\texttt{GKP.problem\_6\_5}, \texttt{GKP.parameter\_locus} and
+\texttt{GKP.problem\_6\_4}.
+
+\begin{thebibliography}{9}\small
+\bibitem{Th} P. Th\'eor\^et, Fonctions g\'en\'eratrices pour une classe
+d'\'equations aux diff\'erences partielles, \emph{Ann. Sci. Math. Qu\'ebec}
+\textbf{19} (1995), 91--105.
+\href{https://www.labmath.uqam.ca/~annales/volumes/19-1/PDF/091-105.pdf}{Original article}.
+\bibitem{BSV} J. F. Barbero G., J. Salas and E. J. S. Villase\~nor,
+Bivariate generating functions for a class of linear recurrences:
+General structure, \emph{J. Combin. Theory Ser. A} \textbf{125}
+(2014), 146--165. \href{https://doi.org/10.1016/j.jcta.2014.02.007}{DOI}.
+\bibitem{SS} J. Salas and A. D. Sokal, The Graham--Knuth--Patashnik
+recurrence: Symmetries and continued fractions, \emph{Electron. J. Combin.}
+\textbf{28}(2) (2021), P2.18. \href{https://doi.org/10.37236/9766}{DOI}.
+\bibitem{Maier} R. S. Maier, Triangular recurrences, generalized Eulerian
+numbers, and related number triangles, \emph{Adv. Appl. Math.} \textbf{146}
+(2023), 102485. \href{https://doi.org/10.1016/j.aam.2023.102485}{DOI}.
+\end{thebibliography}
+\end{document}

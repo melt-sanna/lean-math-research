@@ -1,0 +1,13 @@
+name = "field-threshold"
+version = "1.0.0"
+defaultTargets = ["FieldThreshold"]
+
+[[require]]
+name = "tutte-threshold"
+git = "https://github.com/michaeliu4/tutte-threshold.git"
+rev = "636352f0fef47b19d7d5de364858ccee2317fd66"
+
+[[lean_lib]]
+name = "FieldThreshold"
+roots = ["Sampling", "Dense", "Fibres", "RankAxes", "Represented", "DoubledTutte", "FieldThreshold"]
+leanOptions = { warningAsError = true }

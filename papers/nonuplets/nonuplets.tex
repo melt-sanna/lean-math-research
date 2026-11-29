@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue,
+ pdftitle={Frobenius numbers of the four shortest admissible nine-tuples}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N_0}
+\setlength{\parindent}{1.25em}
+\title{Frobenius numbers of the four shortest\\admissible nine-tuples}
+\author{\ProjectCredit}
+\date{}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each of the four admissible nine-point patterns of diameter 30 we
+determine the Frobenius number of every translate whose entries are
+coprime to 30. Each family has a quadratic formula with leading coefficient
+$1/15$. Two initial translates, both consisting entirely of primes, are
+exceptions to their respective quadratics. A short proof uses consecutive
+intervals of sums of a fixed number of offsets. A Lean 4 formalization
+checks the formulas for unbounded translation parameters.
+\end{abstract}
+
+\section{The four formulas}
+For a finite set of positive coin denominations $G$, write
+$\langle G\rangle$ for the set of sums of any number of coins, with
+repetition allowed. Its Frobenius number $F(G)$ is the greatest
+nonnegative integer outside $\langle G\rangle$, when this integer exists.
+An offset set is \emph{admissible} if its image misses a residue modulo
+every prime. We normalize its least offset to zero and write
+$p+2D=\{p+2d:d\in D\}$.
+
+Robles-P\'erez and Rosales studied minimal-diameter prime constellations
+and their translates through eight entries \cite[\S5]{rr}. Their
+Conjecture~5.1 predicts quadratic formulas on the relevant families,
+with leading coefficient $2/q$ for diameter $q$ and with integral
+constant term. Earlier results of O'Neill and Pelayo already imply eventual
+quasipolynomial behavior for shifted numerical monoids and give an
+algorithm via Ap\'ery sets. Their leading coefficient is already $2/30$
+in this setting \cite[Thm.~3.3, Cor.~4.3 and proof of Cor.~4.6]{op}.
+The sparse-shift and propagation formulas of \cite{lxyy,ss} likewise
+apply in eventual ranges. We evaluate the four polynomials for nine
+entries and determine exactly where each begins to hold.
+
+\begin{theorem}\label{thm:main}
+Choose a row of Table~\ref{tab:main}. Put $p=30k+r$, with $k\in\N$.
+For $k\ge1$, the Frobenius number of $p+2D$ is the displayed numerator
+divided by 15. For $k=0$ it equals the value in the last column.
+\end{theorem}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{clrrr}
+\toprule
+& Half-offsets $D$ & $r$ & $15F$ for $k\ge1$ & $F$ at $k=0$\\
+\midrule
+A & $0,1,3,4,6,9,10,13,15$ & 11 & $p^2+19p-30$ & 27\\
+B & $0,1,3,6,7,10,12,13,15$ & 17 & $p^2+28p-30$ & 49\\
+C & $0,2,3,5,8,9,12,14,15$ & 13 & $p^2+17p+30$ & 35\\
+D & $0,2,5,6,9,11,12,14,15$ & 19 & $p^2+26p+90$ & 63\\
+\bottomrule
+\end{tabular}
+\caption{Exact Frobenius numbers on the four progressions.}\label{tab:main}
+\end{table}
+The quadratics predict 20 and 28 at the initial parameters in rows A and C.
+The actual values exceed these by seven. In rows B and D the quadratics
+apply already at $k=0$. No hypothesis about infinitely many prime
+constellations is needed.
+
+\newpage
+\section{Admissibility and the fixed-length sums}
+An admissible set containing zero lies in the even integers. For diameter
+at most 30 its half-offsets therefore lie in $[0,15]$. Admissibility at
+$3,5,7$ implies that these half-offsets omit residues $a,b,c$ modulo
+$3,5,7$, respectively, all nonzero. The following table gives every triple
+for which at least nine half-offsets survive. It is obtained by retaining
+$x\in[0,15]$ when $x\bmod3\ne a$, $x\bmod5\ne b$ and $x\bmod7\ne c$.
+\[
+\begin{array}{c|c|c|c|c}
+ D & \mathrm{A}&\mathrm{B}&\mathrm{C}&\mathrm{D}\\ \hline
+ (a,b,c)&(2,2,5)&(2,4,2),(2,4,4)&(1,1,4),(1,1,6)&(1,3,3)
+\end{array}
+\]
+Each resulting pool has nine entries and ends at 15. Larger primes exceed
+the cardinality. This proves admissibility, exhaustiveness, and minimality
+of diameter 30. Testing $0\le r<30$ for
+$\gcd(r+2d,30)=1$ for every $d\in D$ gives the unique residue in each
+row of Table~\ref{tab:main}. A translate consisting of primes with $p>5$
+must lie on the corresponding progression. For $p=2,3,5$, the entry
+$p+30$ is composite.
+
+Let $S_n$ be the set of sums of exactly $n$ elements of $D$.
+Since $0\in D$, zero summands may be used. The values obtained using
+exactly $n$ coins are
+\[
+                     np+2S_n.
+\]
+\begin{lemma}\label{lem:layers}
+For $n\ge3$, the integer interval $[u,15n-v]$ is contained in $S_n$,
+where $(u,v)$ is $(0,4),(0,2),(2,0),(4,0)$ in rows A through D.
+In row C, $1$ belongs to no $S_n$. In row D the same holds for $1$ and $3$.
+\end{lemma}
+\begin{proof}
+Compute $S_3$ by starting at $\{0\}$ and adding $D$ three times.
+Its missing elements in $[0,45]$ are respectively
+$\{42,44\},\{44\},\{1\},\{1,3\}$.
+If $S_n$ contains the stated interval, then $S_{n+1}$ contains that
+interval and its translate by 15, using $0,15\in D$. They overlap since
+$15n-v\ge u+15$ for $n\ge3$. In C every positive digit is at least two.
+In D the only positive digit smaller than five is two.
+\end{proof}
+
+For the proof of Theorem~\ref{thm:main} write the proposed last gap as
+$F=Lp+z$. The quantities needed to locate it are
+\[
+\begin{array}{c|rrrr}
+ &\mathrm{A}&\mathrm{B}&\mathrm{C}&\mathrm{D}\\ \hline
+ L &2k+1&2k+2&2k+1&2k+2\\
+ z &p-2&p-2&p+2&p+6\\
+ (u,v)&(0,4)&(0,2)&(2,0)&(4,0)
+\end{array}
+\]
+
+\newpage
+\section{Locating the last gap}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Suppose first that $k\ge1$. Then $L\ge3$, both $p$ and $z$ are odd,
+and substitution in the four rows gives
+\[
+ 30(L-1)<p+z,\qquad z<2p,\qquad
+ z+p+2v\le30L+1,\qquad p+2u\le z+2 .
+\]
+At most $L-1$ coins give at most $(L-1)(p+30)<F$.
+Exactly $L$ coins have the wrong parity. With $L+1$ coins we would need
+the half-offset sum $(z-p)/2$, which is $-1,-1,1,3$ respectively.
+Lemma~\ref{lem:layers} excludes the last two. At least $L+2$ coins already
+exceed $F$. Thus $F$ cannot be represented.
+
+Now take $1\le j\le p$ and put $w=z+j$. If $w$ is even, use $L$ coins
+with half-offset sum $w/2$. Indeed, $w\ge z+1\ge 2u$ and
+$w+2v\le30L+1$. Parity gives $w/2\le15L-v$.
+If $w$ is odd, use $L+1$ coins with half-offset sum $(w-p)/2$.
+Here $j$ is even, so $w\ge z+2\ge p+2u$. Also
+$w-p+2v\le z+2v\le30(L+1)$. In either case Lemma~\ref{lem:layers}
+gives $F+j\in\langle p+2D\rangle$. Every larger integer is obtained
+from this window by repeated addition of the coin $p$. Expanding $Lp+z$
+gives the four numerators in Table~\ref{tab:main}.
+
+At $k=0$ the same last-gap criterion is finite. For each proposed value
+$f=27,49,35,63$, one has $f+p<6p$. For $f\le x\le f+p$ it suffices
+to test $0\le n\le5$, discarding $n$ unless $x-np$ is nonnegative
+and even, and testing $(x-np)/2\in S_n$ for the remaining $n$.
+In each row this rejects precisely $x=f$. Adding $p$ again proves the
+assertion above the tested window.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying file \texttt{Nonuplets.lean} uses Lean 4.19.0 and its
+standard library. The theorem \texttt{quadratic} certifies the displayed
+quadratics for all $k\ge1$. The theorem \texttt{nonupletFrobenius} includes the
+initial values. Both assert nonrepresentability at the stated integer
+and representability at every larger integer. The finite sieve and the
+residue check are recorded in \texttt{classify} and
+\texttt{compatibleResidue}.
+
+\paragraph{AI assistance.}
+OpenAI Codex was used to select the problem, derive the formulas and
+proof, search the literature, produce the Lean formalization and draft
+the manuscript.
+
+\begin{thebibliography}{4}
+\bibitem{lxyy} F. Liu, G. Xin, S. Ye and J. Yin, The Frobenius formula
+for $A=(a,ha+d,ha+b_2d,\ldots,ha+b_kd)$,
+\emph{Ramanujan J.} \textbf{64} (2024), 489--504.
+\href{https://doi.org/10.1007/s11139-024-00837-2}{doi:10.1007/s11139-024-00837-2}.
+\bibitem{op} C. O'Neill and R. Pelayo, Ap\'ery sets of shifted numerical
+monoids, \emph{Adv. Appl. Math.} \textbf{97} (2018), 27--35.
+\href{https://doi.org/10.1016/j.aam.2018.01.005}{doi:10.1016/j.aam.2018.01.005}.
+\bibitem{rr} A. M. Robles-P\'erez and J. C. Rosales, A Frobenius problem
+suggested by prime $k$-tuplets, \emph{Discrete Math.} \textbf{346} (2023),
+113394. \href{https://doi.org/10.1016/j.disc.2023.113394}{doi:10.1016/j.disc.2023.113394}.
+\bibitem{ss} D. I. Stamate and F. Strazzanti, Nearly Gorenstein and
+almost symmetric properties in shifted numerical semigroups,
+\emph{J. Pure Appl. Algebra} \textbf{230} (2026), 108330.
+\href{https://doi.org/10.1016/j.jpaa.2026.108330}{doi:10.1016/j.jpaa.2026.108330}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,36 @@
+ℹ [1947/1958] Built BernoulliBits (5.2s)
+info: BernoulliBits.lean:161:92: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+info: BernoulliBits.lean:163:0: 'BernoulliBits.mgf' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BernoulliBits.lean:230:0: 'BernoulliBits.upper_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: BernoulliBits.lean:231:0: 'BernoulliBits.cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1948/1958] Built MatchingNibble (5.7s)
+info: MatchingNibble.lean:134:0: 'MatchingNibble.miss' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1949/1958] Built ReservoirConcentration (3.7s)
+info: ReservoirConcentration.lean:95:0: 'ReservoirConcentration.tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ReservoirConcentration.lean:142:0: 'ReservoirConcentration.read_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1950/1958] Built RoundGraph (4.3s)
+info: RoundGraph.lean:112:0: 'RoundGraph.singleton_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RoundGraph.lean:113:0: 'RoundGraph.pair_prob' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RoundGraph.lean:290:0: 'RoundGraph.degree_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: RoundGraph.lean:291:0: 'RoundGraph.pair_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1951/1958] Built RoundHits (4.8s)
+info: RoundHits.lean:124:0: 'RoundHits.miss_chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1952/1958] Built RoundStep (7.7s)
+info: RoundStep.lean:144:0: 'RoundStep.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1953/1958] Built Iteration (3.5s)
+info: Iteration.lean:71:0: 'Nibble.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1954/1958] Built NumericRound (6.4s)
+info: NumericRound.lean:71:0: 'Nibble.numericRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1955/1958] Built SumRepresentation (3.7s)
+info: SumRepresentation.lean:131:0: 'ExactSum.of_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1956/1958] Built DyadicSchedule (4.1s)
+info: DyadicSchedule.lean:57:0: 'Nibble.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1957/1958] Built SquareRoot (4.4s)
+info: SquareRoot.lean:96:0: 'ExactSum.square_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SquareRoot.lean:118:0: 'ExactSum.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (1958 jobs).

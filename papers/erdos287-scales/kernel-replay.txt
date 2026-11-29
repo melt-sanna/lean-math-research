@@ -1,0 +1,16 @@
+PASS Vendor.LemAGenMod
+PASS PrimeWindow
+PASS WideWindow
+PASS AffineCounts
+PASS AffineCRT
+PASS AffineMoments
+PASS AffinePrimeMoment
+PASS AffineCriterion
+PASS AffineBV
+PASS DyadicPrimeMoment
+PASS DyadicCertificate
+PASS Density
+PASS DifferencePatterns
+PASS SparseHeights
+PASS SieveTransfer
+PASS Sequence

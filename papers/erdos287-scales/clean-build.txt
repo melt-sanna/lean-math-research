@@ -1,0 +1,37 @@
+✔ [1334/1350] Built Vendor.LemAGenMod (2.9s)
+ℹ [1335/1350] Built PrimeWindow (2.7s)
+info: PrimeWindow.lean:79:0: 'EgyptianWindow.good_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1336/1350] Built WideWindow (3.1s)
+info: WideWindow.lean:40:0: 'EgyptianWindow.good_wide_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1337/1350] Built AffineCounts (3.1s)
+info: AffineCounts.lean:96:0: 'EgyptianWindow.AffineCounts.mean_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1338/1350] Built Density (3.1s)
+info: Density.lean:129:0: 'EgyptianWindow.dense_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1339/1350] Built AffineCRT (3.2s)
+info: AffineCRT.lean:113:0: 'EgyptianWindow.AffineCRT.class_of_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AffineCRT.lean:114:0: 'EgyptianWindow.AffineCRT.totient_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: AffineCRT.lean:140:0: 'EgyptianWindow.AffineCRT.reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1340/1350] Built AffineMoments (3.0s)
+info: AffineMoments.lean:123:0: 'EgyptianWindow.AffineCRT.first_moment' depends on axioms: [propext, choice, Quot.sound]
+ℹ [1341/1350] Built DifferencePatterns (3.2s)
+info: DifferencePatterns.lean:79:0: 'EgyptianWindow.difference_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1342/1350] Built AffinePrimeMoment (3.3s)
+info: AffinePrimeMoment.lean:97:0: 'EgyptianWindow.AffineCRT.prime_moment' depends on axioms: [propext, choice, Quot.sound]
+ℹ [1343/1350] Built SparseHeights (4.2s)
+info: SparseHeights.lean:161:0: 'EgyptianWindow.sparse_phase_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: SparseHeights.lean:203:0: 'EgyptianWindow.sparse_dyadic_blocks_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1344/1350] Built AffineCriterion (2.0s)
+info: AffineCriterion.lean:80:0: 'EgyptianWindow.AffineCRT.pair_of_main_terms' depends on axioms: [propext, choice, Quot.sound]
+ℹ [1345/1350] Built SieveTransfer (3.2s)
+info: SieveTransfer.lean:51:0: 'EgyptianWindow.shortPrimes_of_affineSieve' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1346/1350] Built AffineBV (2.9s)
+info: AffineBV.lean:74:0: 'EgyptianWindow.AffineCRT.sum_scaled_le' depends on axioms: [propext, choice, Quot.sound]
+ℹ [1347/1350] Built Sequence (2.8s)
+info: Sequence.lean:72:0: 'EgyptianWindow.sparse_sequence_blocks_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Sequence.lean:73:0: 'EgyptianWindow.sparse_sequence_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1348/1350] Built DyadicPrimeMoment (3.4s)
+info: DyadicPrimeMoment.lean:107:0: 'EgyptianWindow.AffineCRT.dyadic_moment' depends on axioms: [propext, choice, Quot.sound]
+ℹ [1349/1350] Built DyadicCertificate (2.0s)
+info: DyadicCertificate.lean:64:0: 'EgyptianWindow.AffineCRT.dyadic_pair_of_margin' depends on axioms: [propext, choice, Quot.sound]
+info: DyadicCertificate.lean:65:0: 'EgyptianWindow.AffineCRT.sparse_sequence_blocks_of_margins' depends on axioms: [propext, choice, Quot.sound]
+Build completed successfully (1350 jobs).

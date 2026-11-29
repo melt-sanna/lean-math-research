@@ -1,0 +1,9 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Source SHA-256 DF42EFF8C837005E67E53B8E0A1A75BC3C0E88F0DCEE26D7672B25223E980C6F
+Command: lean -DwarningAsError=true Nonuplets.lean
+'Nonuplets.nonupletFrobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonuplets.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonuplets.classify' depends on axioms: [propext, Quot.sound]
+'Nonuplets.compatibleResidue' depends on axioms: [propext]
+Exit code 0
+Elapsed seconds 20.2

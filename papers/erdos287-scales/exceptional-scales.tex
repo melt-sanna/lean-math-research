@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\BD}{d^*}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\title{\vspace{-2em}Exceptional scales for the gap problem\\on Egyptian fractions}
+\author{\ProjectCredit}
+\date{}
+\usepackage{fontspec}
+\IfFontExistsTF{SimHei}
+  {\newfontfamily\ProjectCreditFont{SimHei}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+  {\IfFontExistsTF{Noto Sans CJK SC}
+    {\newfontfamily\ProjectCreditFont{Noto Sans CJK SC}\newcommand{\ProjectName}{{\ProjectCreditFont 奈}}}
+    {\newcommand{\ProjectName}{Nai}}}
+\newcommand{\ProjectCredit}{\small Project initiated by \ProjectName\enspace\textbar\enspace
+  AI-generated research and Lean formalization}
+\begin{document}
+\maketitle\vspace{-1.7em}
+\begin{abstract}
+Consider strictly increasing lists of denominators greater than one whose reciprocals sum to one. We show that the dyadic scales supporting a list with every consecutive gap at most two form a set of upper Banach density zero. The proof chooses an admissible tuple of linear forms using recurrence among the exceptional scales. Every possible pair of prime values then rules out an entire interval at one of those scales.
+\end{abstract}
+
+Call a positive integer $M$ \emph{exceptional} if some list $2\le n_1<\cdots<n_k=M$ has $\sum_i1/n_i=1$ and $n_{i+1}-n_i\le2$ for all $i$. Erd\H{o}s problem 287 asks whether any such $M$ exists~\cite{problem}. For $E\subseteq\N$ write
+\[
+  \BD(E)=\limsup_{N\to\infty}\ \sup_{L\ge0}
+                 {|E\cap[L,L+N)|\over N}.
+\]
+\begin{theorem}\label{main}
+Let $E$ consist of the integers $j\ge0$ such that $[2^j,2^{j+1})$ contains at least one exceptional maximum. Then $\BD(E)=0$.
+\end{theorem}
+In particular the exceptional maxima have logarithmic density zero. Each occupied dyadic block contributes at most $1$ to $\sum_{M\le X,\,M\ {\rm exceptional}}1/M$, and the first $O(\log X)$ blocks contain $o(\log X)$ occupied ones. The theorem allows infinitely many isolated exceptional scales.
+
+\textbf{A local obstruction.}
+Let $S$ be a representation as above and let $p$ be prime. If $\max S\le Kp$ and $p>K K!$ for an integer $K\ge1$, then $p$ divides no element of $S$~\cite{ramji}. Indeed, the part with denominators divisible by $p$, if nonempty, has sum $u/(pK!)$, where $u$ is a sum of distinct positive integers $K!/i$, $1\le i\le K$. Thus $0<u\le K K!<p$. The other terms have denominators coprime to $p$, so the total cannot be an integer.
+
+Suppose $w\ge 200$, the primes $p\mid w$ and $q\mid w+1$ exceed $K K!$, and $3w\le K\min(p,q)$. Then every maximum $w+2\le M\le 23w/10$ is nonexceptional. Both $w,w+1$ are excluded by the preceding observation. Write $b_0=w$ and $b_{i+1}=\lfloor4b_i/3\rfloor$. Each interval $(b_i,b_{i+1}]$ has reciprocal sum at most $(b_{i+1}-b_i)/(b_i+1)<1/3$. The bound $b_3\ge(64/27)w-37/9\ge23w/10$ shows that the denominators above $w$ cannot have sum one. A denominator below $w$ and the maximum above $w+1$ force a consecutive gap of at least three.
+
+\newpage
+\textbf{Recurrence with controlled differences.}
+If $\BD(P)>0$, then for every $H\ge1$ some $h\ge H$ satisfies $\BD(P\cap(P-h))>0$, where $P-h=\{j:j+h\in P\}$. Here is a finite counting proof. Choose an integer $a\ge1$ so that arbitrarily long intervals of length $N$ contain at least $N/a$ points of $P$. Put $K=4aH$. If all shifts $h\in[H,K]$ have zero upper Banach density of returns, the union $C$ of those return sets has the same property. On any interval $[L,L+N)$ the points $L+i$ of $P\setminus C$ inject into
+\[
+   i\longmapsto \big(\floor{i/K},\,i\bmod H\big).
+\]
+A collision has positive separation in $[H,K]$, putting its smaller point in $C$. The image has size at most $(N/K+1)H$. Take long intervals with at least $N/a$ points of $P$ and fewer than $N/(2a)$ points of $C$. For $N>4aH$ these inequalities contradict the image bound.
+
+\begin{lemma}\label{pattern}
+Given $B\subseteq\N$ with $\BD(B)>0$ and an integer $k\ge0$, there exist a $k$-element set $F$ of positive integers, an integer $s\ge0$ and a set $P$ with $\BD(P)>0$, such that $P+s\subseteq B$. For all $x<y$ in $F$, the difference $d=y-x$ divides $x$, and some integer $f\in[0,s]$ satisfies
+\[
+    2^{s-f}\le d\le \tfrac{17}{16}2^{s-f},
+      \qquad P+f\subseteq B .
+\]
+\end{lemma}
+\begin{proof}
+Start with $F=\varnothing$, $s=0$, $P=B$. For the induction step write $U=\max(F\cup\{0\})$, $V=U!$. By recurrence choose $h$ with $\BD(P\cap(P-h))>0$ and $2^h\ge16(V+U)$. Put
+\[
+ L=(\floor{2^h/V}+1)V,\qquad c=(L+U)!,\qquad
+ F'=\{c\}\cup(c+L+F).
+\]
+Use $s'=s+h$ and $P'=P\cap(P-h)$. For an old pair $x<y$, its difference divides $x$, $L$ and $c$. Hence it divides the translated smaller endpoint. Its new witness is $f+h$ since $P'+h\subseteq P$. For a pair beginning at $c$ the difference is $L+x$, which divides $c$ and lies between $2^h$ and $2^h+V+U$. Its witness is $f'=s$, using $P'+s\subseteq B$. Finally $P'+s+h\subseteq B$.
+\end{proof}
+
+\textbf{Prime input.}
+For each set of $105$ distinct fixed positive integers $a$, every sufficiently large $X$ admits $X\le t<2X$ for which two distinct $at+1$ are prime. All forms are admissible since $t\equiv0\bmod p$ avoids every zero. The general affine sieve gives this claim with some absolute tuple size~\cite[Thm.~7.6]{ford}; this suffices for the theorem. See also Maynard's general framework~\cite{maynard}. The attached certificate proves it with $105$ using the standard Maynard variational bound $M_{105}>4$. Details of the transfer to fixed slopes appear below.
+
+\newpage
+\textbf{Proof of Theorem \ref{main}.}
+For an integer $16\le m\le31$ let $B_m$ be the set of $j\ge0$ such that $[m2^j,(m+1)2^j]$ contains an exceptional maximum. Suppose $\BD(B_m)>0$. Apply Lemma~\ref{pattern} to $B=B_m$ with $k=105$. Put $U=\max F$, $V=U!$ and $a_x=V/x$ for $x\in F$. These are distinct positive integers. Take $j\in P$ arbitrarily large, let $A=m2^{j+s}$, and apply the prime input at $X=\lfloor 127A/(256V)\rfloor$. For the resulting integer $t$ we have
+\[
+       \tfrac{126}{256}A\le Vt\le \tfrac{127}{128}A .
+\]
+The lower estimate holds as soon as $256V\le A$. For the two selected offsets $x<y$ put $d=y-x$. The integer $d$ divides $x,y$ and $V$. Thus
+\[
+   w=\frac{Vt+x}{d}=\frac{x}{d}(a_xt+1),\qquad
+   w+1=\frac{Vt+y}{d}=\frac{y}{d}(a_yt+1)
+\]
+are consecutive. Their displayed prime factors have cofactors at most $U$. With $K=3U$ they meet the local obstruction's inequalities, and both primes exceed $KK!$ for all sufficiently large $j$.
+
+Let $f$ be the pair's witness, $R=2^{j+f}$ and $Q=2^{s-f}$. Then $A=mRQ$ and $Q\le d\le17Q/16$. In particular
+\[
+ w+2\le \tfrac{127}{128}mR+U+2\le mR,\qquad
+ \frac{23}{10}w\ge \frac{23}{10}\frac{126}{256}\frac{16}{17}\,mR
+                  \ge (m+1)R .
+\]
+The last inequality uses $m\ge16$. These estimates and $w\ge200$ hold uniformly over the fixed finite $F$ for large $j$. The local obstruction now excludes every maximum in $[mR,(m+1)R]$, contradicting $j+f\in B_m$. Thus $\BD(B_m)=0$ for every $m$. For $i\ge4$, the sixteen intervals with $j=i-4$ cover $[2^i,2^{i+1})$. A finite union of translates of sets of zero upper Banach density has zero upper Banach density. This proves the theorem. \hfill$\square$
+
+\textbf{Relation to prior work.}
+Ford and Maynard obtained infinitely many adjacent integers each with a prime factor comparable to itself, using Heath-Brown's divisibility construction~\cite[Thm.~7.19, Lem.~7.20]{ford}. Lemma~\ref{pattern} adds the scale constraint for \emph{every} possible selected pair. This lets the two primes eliminate a block which the recurrence requires to be exceptional. Ramji's finite bounds and conditional results for the original problem are recorded in~\cite{ramji}.
+
+\newpage
+\textbf{The checked affine sieve input.}
+For a fixed family of positive slopes, the pre-sieving modulus $W$ eventually contains all prime factors of the slopes and of their nonzero differences. The residue $t\equiv0\bmod W$ keeps each $at+1$ coprime to $W$. After expanding the square of Maynard's weights, compatible divisors $D_a$ give a single residue modulo $Q=W\prod_a D_a$. In the prime component for slope $a$, the image $p=at+1$ lies in $(aX,2aX]$ and in a reduced class modulo $aQ$. Since every prime dividing $a$ already divides $W$, one has $\varphi(aQ)=a\varphi(Q)$.
+
+The affine first-moment kernel therefore equals the usual first-moment kernel for translates. The prime kernel agrees with the translate kernel after multiplying by the ratio of the two prime masses,
+\[
+   \frac{\bigl(\pi(2aX)-\pi(aX)\bigr)/a}{\pi(2X)-\pi(X)}\longrightarrow 1 .
+\]
+The dyadic prime number theorem gives this limit for each fixed $a$. Grouping the error terms by their actual modulus $aQ$ and using the divisor-weighted Bombieri--Vinogradov bound makes the error arbitrarily small relative to the reference main term. The strict variational surplus for $105$ translates then survives summation over the fixed finite family. The formalization uses the published prime-gap and distribution libraries~\cite{gaps,bv}.
+
+The Lean~4.33.1 declaration \texttt{exceptional\_scales\_uniform} states the density bound directly in terms of increasing lists of positive denominators and their real reciprocal sum. Each positive integer $d$ asks for fewer than $N/d$ affected exponents in every sufficiently long interval of length $N$, uniformly in its starting point. The declaration \texttt{exceptional\_maxima\_log\_density} proves the logarithmic-density limit. Both proofs have no sieve hypothesis.
+
+\begin{thebibliography}{9}\small
+\bibitem{problem} Erd\H{o}s Problems, \href{https://www.erdosproblems.com/287}{Problem 287}. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/287.lean}{Formal Conjectures statement}.
+\bibitem{ramji} R. Ramji, \href{https://github.com/Zed-Rez/erdos-287-lean/blob/2b2ecb1022cc3bfe249d9733003d3488f2d3027f/P287/LemAGenMod.lean}{Kernel-checked results for Erd\H{o}s problem 287}, generalized prime-exclusion lemma.
+\bibitem{ford} K. Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf}{Sieve Methods}, Chapter 7.
+\bibitem{maynard} J. Maynard, \href{https://arxiv.org/abs/1405.2593}{Dense clusters of primes in subsets}, Compos. Math. 152 (2016), 1517--1554.
+\bibitem{gaps} Axiom Math, \href{https://github.com/AxiomMath/PrimeGapsLib/tree/1faa7b14e82ddebc2772dfb9153922f01b106477}{PrimeGapsLib}, Lean formalization of the Maynard sieve and the 105-dimensional variational certificate.
+\bibitem{bv} \href{https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac}{Bombieri--Vinogradov, Lean formalization}, release v0.1.4.
+\end{thebibliography}
+\end{document}
